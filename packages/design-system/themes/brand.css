@@ -1,0 +1,12 @@
+/* ==========================================================================
+   @os/design-system — Brand Theme (The OS Ecosystem Overrides)
+   ========================================================================== */
+
+:root,
+[data-brand="the-os"] {
+  --brand-mark-bg: var(--primary);
+  --brand-mark-fg: var(--background);
+  --brand-mark-radius: var(--radius-lg);
+  --brand-eyebrow-color: var(--primary);
+  --brand-accent-emphasis: var(--primary);
+}

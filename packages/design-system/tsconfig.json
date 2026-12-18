@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "react": ["./../../frontend/node_modules/@types/react"],
+      "react/jsx-runtime": ["./../../frontend/node_modules/@types/react/jsx-runtime"],
+      "react/jsx-dev-runtime": ["./../../frontend/node_modules/@types/react/jsx-dev-runtime"]
+    }
+  },
+  "include": ["."]
+}

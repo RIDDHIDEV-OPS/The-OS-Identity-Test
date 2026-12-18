@@ -1,0 +1,406 @@
+.identity-account-page {
+  --background: #faf6ee;
+  --foreground: #1a1612;
+  --primary: #d6421d;
+  --primary-deep: #b8341a;
+  --card: #f2ebdd;
+  --secondary: #e3d8c3;
+  --muted: #ece4d4;
+  --muted-foreground: #5e554a;
+  --accent: #f3dccf;
+  --destructive: #b42318;
+  --border: rgb(26 22 18 / 12%);
+  --input: rgb(26 22 18 / 16%);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(100% - 48px, 1120px);
+  min-height: 100svh;
+  box-sizing: border-box;
+  align-content: start;
+  gap: 18px 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 auto;
+  padding: 38px 0 52px;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+#root:has(.identity-account-page) {
+  width: 100%;
+  max-width: none;
+  border-inline: 0;
+  text-align: left;
+}
+
+.identity-account-page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, rgb(26 22 18 / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(26 22 18 / 3%) 1px, transparent 1px),
+    radial-gradient(ellipse at 86% 8%, rgb(214 66 29 / 7%), transparent 34%);
+  background-size: 64px 64px, 64px 64px, auto;
+  content: "";
+}
+
+.identity-account-page > h1,
+.identity-account-page > h2,
+.identity-account-page > p[role="status"],
+.identity-account-page > p:not([role]),
+.identity-account-page > hr {
+  grid-column: 1 / -1;
+}
+
+.identity-account-page > h1 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.identity-account-page > h1::before {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--background);
+  content: "O";
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0;
+}
+
+.identity-account-page > h2 {
+  margin: 8px 0 -12px;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.identity-account-page > p:not([role]) {
+  margin: -12px 0 2px;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+}
+
+.identity-account-page > p[role="status"] {
+  margin: 0;
+  padding: 12px 15px;
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-size: 0.86rem;
+}
+
+.identity-account-page > hr {
+  display: none;
+}
+
+.identity-account-page > section {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgb(250 246 238 / 92%), rgb(242 235 221 / 88%));
+  box-shadow: 0 6px 20px color-mix(in oklab, #1a1612 5%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.identity-account-page > section h2 {
+  margin: 0 0 18px;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.identity-account-page > section .identity-account-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.identity-account-page > section .identity-account-section-heading h2 {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.identity-account-page > section .identity-account-section-heading button {
+  flex: 0 0 auto;
+}
+
+.identity-account-page > section > p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.identity-account-page > section > p:last-child {
+  border-bottom: 0;
+}
+
+.identity-account-page > section > p strong {
+  flex: 0 0 auto;
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.identity-account-page > section a {
+  color: var(--primary-deep);
+  font-weight: 500;
+  text-decoration-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  text-underline-offset: 4px;
+}
+
+.identity-account-page > section a:hover {
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
+
+.identity-account-page > section > p.identity-account-password-reset-action {
+  display: block;
+  padding: 10px 0 0;
+  border: 0;
+}
+
+.identity-account-page > section .identity-account-link-button {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--primary-deep);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  text-underline-offset: 4px;
+  transition: none;
+}
+
+.identity-account-page > section .identity-account-link-button:hover:not(:disabled) {
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
+
+.identity-account-page > section .identity-account-link-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.identity-account-page > section p[role="alert"] {
+  display: block;
+  margin: 8px 0;
+  padding: 11px 13px;
+  border: 1px solid color-mix(in oklab, var(--destructive) 24%, transparent);
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--destructive) 7%, var(--background));
+  color: var(--destructive);
+}
+
+.identity-account-page > section p[role="status"] {
+  display: block;
+  margin: 8px 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.identity-connected-app-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.identity-connected-app-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.identity-connected-app-table th,
+.identity-connected-app-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.identity-connected-app-table thead th {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.identity-connected-app-table tbody th {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.identity-connected-app-table tbody tr:last-child th,
+.identity-connected-app-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.identity-connected-app-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.identity-connected-app-status.is-connected {
+  background: color-mix(in oklab, #18794e 12%, var(--background));
+  color: #17643f;
+}
+
+.identity-connected-app-status.is-disconnected {
+  background: color-mix(in oklab, var(--muted-foreground) 12%, var(--background));
+  color: var(--muted-foreground);
+}
+
+.identity-connected-app-status.is-session-active {
+  background: color-mix(in oklab, #18794e 12%, var(--background));
+  color: #17643f;
+}
+
+.identity-connected-app-status.is-session-idle {
+  background: color-mix(in oklab, #a15c00 12%, var(--background));
+  color: #7a4700;
+}
+
+.identity-connected-app-status.is-session-offline {
+  background: color-mix(in oklab, var(--muted-foreground) 12%, var(--background));
+  color: var(--muted-foreground);
+}
+
+.identity-account-page > section button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--background);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.identity-account-page > section button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--primary-deep);
+  box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+.identity-account-page > section button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.identity-account-page button:focus-visible,
+.identity-account-page a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .identity-account-page {
+    width: min(100% - 36px, 560px);
+    gap: 14px;
+    grid-template-columns: 1fr;
+    padding-block: 22px 36px;
+  }
+
+  .identity-account-page > h1,
+  .identity-account-page > h2,
+  .identity-account-page > p[role="status"],
+  .identity-account-page > p:not([role]),
+  .identity-account-page > hr {
+    grid-column: 1;
+  }
+
+  .identity-account-page > h2 {
+    margin-bottom: -8px;
+  }
+
+  .identity-account-page > section {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .identity-account-page > section > p {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .identity-account-page > section > p strong {
+    flex-basis: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-account-page *,
+  .identity-account-page *::before,
+  .identity-account-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

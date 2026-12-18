@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "cross-subdomain-sso-journey",
+      "displayName": "The OS Identity Journey",
+      "description": "Visualizes the implemented sign-in, signup, and password-recovery journeys for this workspace."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   @os/design-system — App Shell & Sidebar Layout Pattern
+   ========================================================================== */
+
+.os-app-shell {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+.os-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+  border-right: 1px solid var(--border);
+  background: var(--card);
+}
+
+.os-sidebar-nav {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.os-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: var(--transition-button);
+}
+
+.os-sidebar-item:hover,
+.os-sidebar-item--active {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.os-app-main {
+  min-width: 0;
+  padding: var(--space-8);
+}
+
+@media (max-width: 800px) {
+  .os-app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .os-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .os-app-main {
+    padding: var(--space-5);
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@os/design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Central Paper & Vermilion design system, tokens, CSS primitives, patterns, layouts, and registry for The OS ecosystem.",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./styles.css": "./styles/index.css",
+    "./styles/*": "./styles/*",
+    "./tokens/*": "./tokens/*",
+    "./themes/*": "./themes/*",
+    "./registry": "./registry/index.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  }
+}

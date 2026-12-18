@@ -1,0 +1,15 @@
+/* ==========================================================================
+   @os/design-system — Border Radius Tokens
+   ========================================================================== */
+
+:root {
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+}

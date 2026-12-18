@@ -1,0 +1,158 @@
+/* ==========================================================================
+   @os/design-system — Form, Input, Select & Checkbox Styles
+   ========================================================================== */
+
+.os-form {
+  display: grid;
+  gap: 19px;
+  margin-top: 28px;
+}
+
+.os-field-row {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.os-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.os-field-hint {
+  color: var(--muted-foreground);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.os-inline-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.os-inline-input-row .os-input {
+  flex: 1;
+}
+
+.os-inline-input-submit {
+  width: var(--control-height-lg);
+  min-width: var(--control-height-lg);
+  padding: 0;
+}
+
+.os-field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.os-label {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.os-input,
+.os-select,
+.os-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: var(--surface-input);
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--text-base);
+  transition: var(--transition-input);
+}
+
+.os-input::placeholder,
+.os-textarea::placeholder {
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+.os-input:focus-visible,
+.os-select:focus-visible,
+.os-textarea:focus-visible {
+  border-color: var(--primary);
+  background: var(--background);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.os-input:disabled,
+.os-select:disabled,
+.os-textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.os-password-wrap {
+  position: relative;
+}
+
+.os-password-wrap .os-input {
+  padding-right: 64px;
+}
+
+.os-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  padding: 4px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.os-password-toggle:hover:not(:disabled) {
+  color: var(--primary-deep);
+}
+
+.os-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.os-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.os-alert {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.os-alert--error {
+  border-color: color-mix(in oklab, var(--destructive) 24%, transparent);
+  background: color-mix(in oklab, var(--destructive) 7%, var(--background));
+  color: var(--destructive);
+}
+
+.os-alert--info {
+  border-color: color-mix(in oklab, var(--primary) 24%, transparent);
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.os-alert--muted {
+  background: color-mix(in oklab, var(--muted) 55%, var(--background));
+  color: var(--muted-foreground);
+}

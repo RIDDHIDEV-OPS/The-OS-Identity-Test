@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>The OS Identity Journey</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #101522;
+        color: #eef2ff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(ellipse at 86% 0%, #243864 0, transparent 38rem),
+          #101522;
+      }
+
+      main { width: min(940px, 100%); margin: 0 auto; padding: 32px 24px 48px; }
+      .eyebrow { color: #9eb4ff; font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 10px 0 8px; font-size: clamp(1.75rem, 5vw, 2.7rem); letter-spacing: -.04em; }
+      .intro { max-width: 680px; color: #bac5dc; line-height: 1.65; }
+      .journey-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 18px; }
+      button {
+        border: 1px solid #3c4862;
+        border-radius: 999px;
+        background: #171f30;
+        color: #dce5ff;
+        font: inherit;
+        font-size: .9rem;
+        font-weight: 650;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      button:hover { border-color: #9eb4ff; }
+      button[aria-selected="true"] { border-color: #9eb4ff; background: #2a3c68; color: #fff; }
+      :focus-visible { outline: 3px solid #f6c969; outline-offset: 3px; }
+      .panel { border: 1px solid #303b52; border-radius: 18px; background: #161d2b; padding: 24px; }
+      .panel-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+      h2 { margin: 0; font-size: 1.3rem; }
+      .route { color: #a7b6d2; font: 600 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .summary { color: #bdc8dc; line-height: 1.6; margin: 10px 0 24px; }
+      ol { list-style: none; margin: 0; padding: 0; }
+      .step { position: relative; display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding-bottom: 20px; }
+      .step:not(:last-child)::before { position: absolute; top: 34px; bottom: 0; left: 17px; width: 2px; content: ""; background: #394763; }
+      .number { z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #667ca9; border-radius: 50%; background: #202c43; color: #dce6ff; font-size: .8rem; font-weight: 750; }
+      .step h3 { margin: 2px 0 5px; font-size: 1rem; }
+      .step p { margin: 0; color: #bcc7da; line-height: 1.55; }
+      .step code { color: #c9d6ff; font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .step small { display: block; margin-top: 7px; color: #8fa0bc; line-height: 1.45; }
+      .note { margin-top: 20px; padding: 16px 18px; border: 1px solid #715e36; border-radius: 12px; background: #292619; color: #eee2c4; line-height: 1.6; }
+      .note strong { color: #ffe09a; }
+      .sources { margin-top: 20px; border-top: 1px solid #303b52; padding-top: 16px; }
+      .sources summary { color: #b6c6ed; font-weight: 650; cursor: pointer; }
+      .sources ul { margin-bottom: 0; color: #aebbd2; line-height: 1.8; padding-left: 20px; }
+      .status { min-height: 1.3em; margin: 12px 0 0; color: #9eb4ff; font-size: .86rem; }
+
+      @media (max-width: 520px) {
+        main { padding: 24px 16px 36px; }
+        .panel { padding: 18px 16px; }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .panel { animation: appear .18s ease-out; }
+        @keyframes appear { from { opacity: .65; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">The OS · Identity</div>
+        <h1>One identity, three journeys</h1>
+        <p class="intro">
+          Follow the authentication paths implemented in this workspace. Select a journey to see its route, checks, and handoffs.
+        </p>
+      </header>
+
+      <div class="journey-tabs" role="tablist" aria-label="User journeys">
+        <button id="tab-sign-in" type="button" role="tab" aria-selected="true" aria-controls="journey-panel" tabindex="0" data-journey="sign-in">Sign in</button>
+        <button id="tab-sign-up" type="button" role="tab" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-journey="sign-up">Create account</button>
+        <button id="tab-recovery" type="button" role="tab" aria-selected="false" aria-controls="journey-panel" tabindex="-1" data-journey="recovery">Reset password</button>
+      </div>
+
+      <section id="journey-panel" class="panel" role="tabpanel" aria-labelledby="tab-sign-in" tabindex="0">
+        <div class="panel-heading">
+          <h2 id="journey-title">Returning user</h2>
+          <span id="journey-route" class="route">/login → /account</span>
+        </div>
+        <p id="journey-summary" class="summary"></p>
+        <ol id="journey-steps" aria-label="Journey steps"></ol>
+        <p id="journey-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="note" aria-label="Current implementation note">
+        <strong>Current boundary:</strong> signup confirmation uses a one-time email token hash so the
+        verification link can be opened in another browser. This does not share browser sessions across
+        subdomains: the frontend persists its Supabase session using <code>the-os-identity-session</code>
+        without a shared parent-domain cookie. The backend’s OIDC discovery check is a diagnostic;
+        <code>/oauth/consent</code> is still a placeholder, not a step in today’s sign-in flow.
+      </aside>
+
+      <details class="sources">
+        <summary>Trace these steps to source</summary>
+        <ul>
+          <li>Frontend routes and guards — <code>frontend/src/App.tsx</code>, <code>frontend/src/components/ProtectedRoute.tsx</code></li>
+          <li>Session validation — <code>frontend/src/context/AuthProvider.tsx</code></li>
+          <li>Login, signup, and callbacks — <code>frontend/src/pages/</code>, <code>frontend/src/services/auth.service.ts</code></li>
+          <li>Signup email template setup — <code>frontend/README.md</code> and Supabase Authentication email templates</li>
+          <li>OIDC connectivity diagnostic — <code>backend/src/server.ts</code>, <code>backend/src/services/oidc.service.ts</code></li>
+        </ul>
+      </details>
+    </main>
+
+    <script>
+      const journeys = {
+        "sign-in": {
+          title: "Returning user",
+          route: "/login → /account (or verification options)",
+          summary: "Password authentication creates a Supabase session. Login errors stay generic; users can explicitly open neutral verification options. MFA may add a verification gate before the protected account screen.",
+          steps: [
+            ["Enter credentials", "At <code>/login</code>, submit an email address and password. The service trims the email before sending it to Supabase Auth.", "LoginPage.tsx · auth.service.ts"],
+            ["Handle login errors", "Authentication errors use the same generic message. A separate verification-options action is available without branching on account status.", "This avoids an account-specific screen on a failed login."],
+            ["Request a link", "The neutral verification screen displays the entered email and lets the user explicitly request a signup confirmation link.", "A 60-second UI cooldown applies; Supabase enforces its own email rate limits."],
+            ["Establish session", "Otherwise, Supabase <code>signInWithPassword</code> authenticates the user and persists the browser session.", "Supabase client uses PKCE and storage key the-os-identity-session."],
+            ["Check assurance", "The login page checks the current and next MFA assurance levels. If <code>aal2</code> is required but not met, route to <code>/mfa</code>; otherwise continue to <code>/account</code>.", "The /mfa screen is currently a placeholder."],
+            ["Revalidate protected access", "AuthProvider gets the session and user, verifies their IDs match, checks email confirmation and recovery state, then evaluates MFA. ProtectedRoute allows, redirects, or blocks access based on that state.", "Unexpected validation failures fail closed and offer a retry."],
+            ["Use or end the session", "The account page shows identity, assurance, and expiry details. Sign-out uses local scope and clears this browser’s session.", "This code does not perform a global sign-out here."]
+          ]
+        },
+        "sign-up": {
+          title: "New account",
+          route: "/signup → /auth/verification-pending → /auth/callback",
+          summary: "Signup responses for new and existing addresses lead to the same neutral verification screen. The user can request a link there without revealing whether an account exists.",
+          steps: [
+            ["Submit signup", "At <code>/signup</code>, provide a first name, email, and matching password of at least 12 characters. Signup responses for new and existing addresses lead to the same neutral state.", "SignupPage.tsx · auth.service.ts"],
+            ["Show pending verification", "Navigate to <code>/auth/verification-pending</code> with the email. The user can request a verification link after the cooldown.", "The email is kept in router state, not the URL."],
+            ["Open verification email", "The confirmation email should link a one-time token hash directly to <code>/auth/callback</code>. Users can open it in another browser or on another device.", "Configure the Supabase Confirm signup template as described in frontend/README.md."],
+            ["Process callback", "The page consumes the signup token hash with Supabase <code>verifyOtp</code>, then verifies the session, confirmed email, and MFA assurance.", "The token is removed from the URL and can only be used once."],
+            ["Complete verification", "If MFA is required, route to <code>/mfa</code>; otherwise show <code>/auth/verification-success</code>.", "The success page directs the person to sign in."],
+            ["Sign in", "The new account follows the regular sign-in path; protected access revalidates the session and security state.", "Email verification alone does not navigate straight into the account."]
+          ]
+        },
+        "recovery": {
+          title: "Password recovery",
+          route: "/forgot-password → /auth/reset-password → /login",
+          summary: "A recovery-only session is validated before password change. After reset, the app attempts to revoke all refresh sessions and asks the user to sign in again.",
+          steps: [
+            ["Request reset link", "At <code>/forgot-password</code>, submit an email address. The confirmation text does not disclose whether an account exists.", "The reset link returns to /auth/reset-password."],
+            ["Validate recovery context", "The reset page requires an active session and the in-memory password-recovery marker for the same user. It also verifies the user with Supabase.", "Invalid or expired recovery sessions can request a fresh link."],
+            ["Choose a new password", "Submit a matching password of at least 12 characters. The page rechecks the user and recovery marker before updating the password.", "ResetPasswordPage.tsx · auth.service.ts"],
+            ["Revoke sessions", "After a successful update, the app clears recovery context and attempts a global sign-out to revoke refresh sessions.", "If sign-out cannot be confirmed, the page warns the user to sign out of existing sessions."],
+            ["Return to sign in", "The recovery screen links back to <code>/login</code>. The person authenticates with the new password and the normal MFA checks apply.", "ProtectedRoute limits recovery sessions to the reset route."]
+          ]
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panel = document.getElementById("journey-panel");
+      const title = document.getElementById("journey-title");
+      const route = document.getElementById("journey-route");
+      const summary = document.getElementById("journey-summary");
+      const steps = document.getElementById("journey-steps");
+      const status = document.getElementById("journey-status");
+
+      function selectJourney(id, announce = true) {
+        const journey = journeys[id];
+        if (!journey) return;
+
+        for (const tab of tabs) {
+          const selected = tab.dataset.journey === id;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+        }
+
+        const activeTab = tabs.find((tab) => tab.dataset.journey === id);
+        panel.setAttribute("aria-labelledby", activeTab.id);
+        title.textContent = journey.title;
+        route.textContent = journey.route;
+        summary.textContent = journey.summary;
+        steps.replaceChildren();
+
+        journey.steps.forEach(([heading, description, source], index) => {
+          const item = document.createElement("li");
+          item.className = "step";
+          const number = document.createElement("span");
+          number.className = "number";
+          number.setAttribute("aria-hidden", "true");
+          number.textContent = String(index + 1).padStart(2, "0");
+          const content = document.createElement("div");
+          const stepHeading = document.createElement("h3");
+          stepHeading.textContent = heading;
+          const stepDescription = document.createElement("p");
+          stepDescription.innerHTML = description;
+          const stepSource = document.createElement("small");
+          stepSource.textContent = source;
+          content.append(stepHeading, stepDescription, stepSource);
+          item.append(number, content);
+          steps.append(item);
+        });
+
+        status.textContent = announce ? `${journey.title} journey selected.` : "";
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectJourney(tab.dataset.journey));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const offset = event.key === "ArrowRight" ? 1 : -1;
+          const next = (index + offset + tabs.length) % tabs.length;
+          tabs[next].focus();
+          selectJourney(tabs[next].dataset.journey);
+        });
+      });
+
+      selectJourney("sign-in", false);
+    </script>
+  </body>
+</html>

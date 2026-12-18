@@ -1,0 +1,203 @@
+/* ==========================================================================
+   @os/design-system — Page Shells, Split Layout, Header & Footer Patterns
+   ========================================================================== */
+
+.os-shell-header,
+.os-shell-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 48px, var(--container-shell));
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.os-shell-header {
+  padding-block: 26px;
+}
+
+.os-shell-footer {
+  gap: var(--space-4);
+  padding-block: 20px 24px;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+
+.os-shell-footer a {
+  color: var(--foreground);
+  text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  text-underline-offset: 4px;
+}
+
+.os-shell-footer a:hover {
+  color: var(--primary-deep);
+}
+
+.os-shell-footer--mono {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.os-card-meta {
+  margin-top: 21px;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.os-loading-screen {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.os-loading-screen p {
+  font-size: 0.92rem;
+}
+
+.os-brand-mark--lg {
+  width: 48px;
+  height: 48px;
+  font-size: 31px;
+}
+
+.os-split-layout {
+  position: relative;
+  display: grid;
+  width: min(100% - 48px, var(--container-split));
+  flex: 1;
+  align-items: center;
+  gap: var(--gap-split);
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(var(--container-card-min), var(--container-card-max));
+  margin: 0 auto;
+  padding-block: 52px 72px;
+}
+
+.os-split-layout--centered {
+  width: min(100% - 48px, 480px);
+  grid-template-columns: 1fr;
+}
+
+.os-split-intro h1 {
+  margin: 20px 0 0;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+
+.os-split-intro h1 em {
+  color: var(--primary);
+  font-style: italic;
+  font-weight: var(--font-weight-normal);
+}
+
+.os-split-description {
+  max-width: var(--container-reading);
+  margin-top: var(--space-6);
+  color: var(--muted-foreground);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.os-split-note {
+  margin-top: 30px;
+}
+
+.os-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.os-page-header-title {
+  margin-top: var(--space-1);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.os-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-6);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .os-split-layout {
+    width: min(100% - 40px, 520px);
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-block: 38px 56px;
+  }
+
+  .os-split-intro h1 {
+    font-size: clamp(3rem, 10vw, 4.2rem);
+  }
+
+  .os-split-description {
+    margin-top: var(--space-4);
+    font-size: 0.98rem;
+  }
+
+  .os-split-note {
+    margin-top: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .os-shell-header,
+  .os-shell-footer {
+    width: calc(100% - 36px);
+  }
+
+  .os-shell-header {
+    padding-block: 18px;
+  }
+
+  .os-shell-header .os-eyebrow {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .os-split-layout {
+    width: calc(100% - 36px);
+    gap: 27px;
+    padding-block: 28px 40px;
+  }
+
+  .os-shell-footer {
+    align-items: flex-start;
+    font-size: 0.65rem;
+  }
+
+  .os-shell-footer--mono {
+    font-size: 0.58rem;
+  }
+
+  .os-field-row {
+    grid-template-columns: 1fr;
+  }
+}

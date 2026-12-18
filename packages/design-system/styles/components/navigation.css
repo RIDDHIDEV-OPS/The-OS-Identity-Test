@@ -1,0 +1,69 @@
+/* ==========================================================================
+   @os/design-system — Navigation, Tabs & Brand Lockup Styles
+   ========================================================================== */
+
+.os-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.os-brand-mark {
+  display: grid;
+  width: var(--brand-mark-size);
+  height: var(--brand-mark-size);
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--brand-mark-radius, var(--radius-lg));
+  background: var(--brand-mark-bg, var(--primary));
+  color: var(--brand-mark-fg, var(--background));
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1;
+}
+
+.os-brand-name {
+  display: grid;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.05;
+}
+
+.os-brand-name span + span {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.os-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.os-tab-btn {
+  display: inline-flex;
+  min-height: var(--control-height-md);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+
+.os-tab-btn[aria-selected="true"],
+.os-tab-btn--active {
+  border-bottom-color: var(--primary);
+  color: var(--foreground);
+}

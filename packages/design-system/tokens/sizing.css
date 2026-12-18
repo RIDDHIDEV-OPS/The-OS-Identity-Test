@@ -1,0 +1,22 @@
+/* ==========================================================================
+   @os/design-system — Sizing Tokens
+   ========================================================================== */
+
+:root {
+  --container-shell: 1120px;
+  --container-split: 1040px;
+  --container-card-min: 340px;
+  --container-card-max: 440px;
+  --container-reading: 470px;
+  --sidebar-width: 260px;
+
+  --control-height-sm: 36px;
+  --control-height-md: 42px;
+  --control-height-lg: 48px;
+
+  --brand-mark-size: 40px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 18px;
+  --icon-size-lg: 24px;
+  --grid-cell-size: 64px;
+}

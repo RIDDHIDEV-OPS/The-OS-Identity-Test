@@ -1,0 +1,60 @@
+/* ==========================================================================
+   @os/design-system — Color Tokens (Paper & Vermilion)
+   ========================================================================== */
+
+:root {
+  /* Core Paper & Vermilion Palette */
+  --os-color-paper: #faf6ee;
+  --os-color-ink: #1a1612;
+  --os-color-vermilion: #d6421d;
+  --os-color-brick: #b8341a;
+  --os-color-card: #f2ebdd;
+  --os-color-parchment: #e3d8c3;
+  --os-color-muted: #ece4d4;
+  --os-color-espresso: #5e554a;
+  --os-color-peach: #f3dccf;
+
+  /* Semantic Status Colors */
+  --os-color-success: #15803d;
+  --os-color-success-fg: #faf6ee;
+  --os-color-warning: #b45309;
+  --os-color-warning-fg: #faf6ee;
+  --os-color-destructive: #b42318;
+  --os-color-destructive-fg: #faf6ee;
+  --os-color-info: #1d4ed8;
+  --os-color-info-fg: #faf6ee;
+
+  /* Semantic Role Aliases (scoped so legacy pages are unaffected until migrated) */
+}
+
+:root:has(.os-page),
+.os-page,
+[data-theme="light"] {
+  --background: var(--os-color-paper);
+  --foreground: var(--os-color-ink);
+  --primary: var(--os-color-vermilion);
+  --primary-deep: var(--os-color-brick);
+  --primary-foreground: var(--os-color-paper);
+  --card: var(--os-color-card);
+  --card-foreground: var(--os-color-ink);
+  --secondary: var(--os-color-parchment);
+  --secondary-foreground: var(--os-color-ink);
+  --muted: var(--os-color-muted);
+  --muted-foreground: var(--os-color-espresso);
+  --accent: var(--os-color-peach);
+  --accent-foreground: var(--os-color-ink);
+  --destructive: var(--os-color-destructive);
+  --destructive-foreground: var(--os-color-destructive-fg);
+  --success: var(--os-color-success);
+  --warning: var(--os-color-warning);
+  --info: var(--os-color-info);
+
+  /* Translucent Ink Borders & Surfaces */
+  --border: rgb(26 22 18 / 12%);
+  --input: rgb(26 22 18 / 16%);
+  --grid-line: rgb(26 22 18 / 4%);
+  --surface-glass-top: rgb(250 246 238 / 92%);
+  --surface-glass-bottom: rgb(242 235 221 / 96%);
+  --surface-input: rgb(250 246 238 / 82%);
+  --glow-vermilion: rgb(214 66 29 / 7%);
+}

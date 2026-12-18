@@ -1,0 +1,69 @@
+/* ==========================================================================
+   @os/design-system — Badge & Pill Component Styles
+   ========================================================================== */
+
+.os-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.os-badge--primary {
+  border-color: color-mix(in oklab, var(--primary) 26%, transparent);
+  background: var(--accent);
+  color: var(--primary-deep);
+}
+
+.os-badge--success {
+  border-color: color-mix(in oklab, var(--success) 26%, transparent);
+  background: color-mix(in oklab, var(--success) 10%, var(--background));
+  color: var(--success);
+}
+
+.os-badge--warning {
+  border-color: color-mix(in oklab, var(--warning) 26%, transparent);
+  background: color-mix(in oklab, var(--warning) 10%, var(--background));
+  color: var(--warning);
+}
+
+.os-badge--destructive {
+  border-color: color-mix(in oklab, var(--destructive) 26%, transparent);
+  background: color-mix(in oklab, var(--destructive) 8%, var(--background));
+  color: var(--destructive);
+}
+
+.os-icon-badge {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin-bottom: var(--space-4);
+  border: 1px solid color-mix(in oklab, var(--primary) 18%, transparent);
+  border-radius: var(--radius-xl);
+  background: var(--accent);
+  color: var(--primary-deep);
+}
+
+.os-icon-badge svg {
+  width: 25px;
+  height: 25px;
+}
+
+.os-countdown-value {
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  color: var(--foreground);
+}

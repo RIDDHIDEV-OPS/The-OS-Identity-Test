@@ -1,0 +1,44 @@
+/* ==========================================================================
+   @os/design-system — Data Table Component Styles
+   ========================================================================== */
+
+.os-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-glass-top);
+}
+
+.os-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.os-table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.os-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.os-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.os-table tbody tr:hover {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+}

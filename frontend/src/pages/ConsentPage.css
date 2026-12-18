@@ -1,0 +1,386 @@
+.consent-page {
+  --background: #faf6ee;
+  --foreground: #1a1612;
+  --primary: #d6421d;
+  --primary-deep: #b8341a;
+  --card: #f2ebdd;
+  --secondary: #e3d8c3;
+  --muted: #ece4d4;
+  --muted-foreground: #5e554a;
+  --accent: #f3dccf;
+  --destructive: #b42318;
+  --border: rgb(26 22 18 / 12%);
+  --input: rgb(26 22 18 / 16%);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(16px, 3vh, 28px) clamp(18px, 4vw, 56px) 0;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgb(214 66 29 / 6%), transparent 38%),
+    var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+#root:has(.consent-page) {
+  width: 100%;
+  max-width: none;
+  border-inline: 0;
+  text-align: left;
+}
+
+.consent-page h1 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.consent-page h2 {
+  flex: 0 0 auto;
+  margin: 8px 0 0;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vh, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.consent-intro {
+  flex: 0 0 auto;
+  margin: 8px 0 12px;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.consent-tablist {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-inline: calc(clamp(18px, 4vw, 56px) * -0.25);
+  padding: 8px clamp(18px, 4vw, 56px) 0;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.consent-tab-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 2px 0;
+}
+
+.consent-tab-item input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  accent-color: var(--primary);
+}
+
+.consent-tab-item input[type="checkbox"]:focus-visible,
+.consent-tab-button:focus-visible,
+.consent-actions button:focus-visible,
+.consent-decline button:focus-visible,
+.consent-page > button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.consent-tab-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 9px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.consent-tab-button:hover {
+  color: var(--foreground);
+}
+
+.consent-tab-button[aria-selected="true"] {
+  border-bottom-color: var(--primary);
+  color: var(--foreground);
+}
+
+.consent-policy-badge {
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.04em;
+}
+
+.consent-policy-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 14px 0 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgb(250 246 238 / 92%), rgb(242 235 221 / 88%));
+  box-shadow: 0 6px 20px color-mix(in oklab, #1a1612 5%, transparent);
+  text-align: left;
+  scrollbar-color: var(--secondary) transparent;
+}
+
+.consent-policy-content h3 {
+  margin: 0 0 12px;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.consent-policy-content p {
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.consent-policy-content p + p {
+  margin-top: 12px;
+}
+
+.consent-policy-content section + section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.consent-selection-note {
+  flex: 0 0 auto;
+  margin: 10px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.consent-error {
+  flex: 0 0 auto;
+  margin: 7px 0 0;
+  color: var(--destructive);
+  font-size: 0.8rem;
+}
+
+.consent-actions {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px calc(clamp(18px, 4vw, 56px) * -1) 0;
+  padding: 12px clamp(18px, 4vw, 56px);
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 96%, transparent);
+  box-shadow: 0 -12px 30px color-mix(in oklab, #1a1612 5%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.consent-actions button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--foreground);
+  background: var(--card);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: center;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.consent-actions button:first-child {
+  border-color: var(--primary);
+  color: var(--background);
+  background: var(--primary);
+}
+
+.consent-actions button:first-child:hover:not(:disabled) {
+  background: var(--primary-deep);
+}
+
+.consent-actions button:not(:first-child):hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+  background: var(--accent);
+}
+
+.consent-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.consent-decline {
+  flex: 0 0 auto;
+  margin: 0 calc(clamp(18px, 4vw, 56px) * -1);
+  padding: 0 18px 12px;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--background) 96%, transparent);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.consent-decline button {
+  padding: 0;
+  border: 0;
+  color: var(--primary-deep);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  text-underline-offset: 3px;
+}
+
+.consent-decline button:hover:not(:disabled) {
+  color: var(--primary);
+}
+
+.consent-decline button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+@media (max-width: 640px) {
+  .consent-page {
+    padding: 16px 14px 0;
+  }
+
+  .consent-page h1 {
+    font-size: 0.62rem;
+  }
+
+  .consent-page h2 {
+    font-size: clamp(1.75rem, 7vw, 2.15rem);
+  }
+
+  .consent-intro {
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+  }
+
+  .consent-tablist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 0 6px;
+    margin-inline: -14px;
+    padding: 6px 14px 0;
+  }
+
+  .consent-tab-item {
+    padding-top: 3px;
+  }
+
+  .consent-tab-button {
+    width: 100%;
+    min-height: 38px;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 5px 3px 7px;
+    font-size: 0.7rem;
+  }
+
+  .consent-policy-badge {
+    padding-inline: 5px;
+    font-size: 0.54rem;
+  }
+
+  .consent-policy-content {
+    margin-top: 9px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .consent-policy-content h3 {
+    font-size: 1.35rem;
+  }
+
+  .consent-policy-content p {
+    font-size: 0.84rem;
+  }
+
+  .consent-selection-note {
+    margin-top: 7px;
+    font-size: 0.64rem;
+  }
+
+  .consent-actions {
+    gap: 6px;
+    margin: 8px -14px 0;
+    padding: 9px 12px;
+  }
+
+  .consent-actions button {
+    min-height: 48px;
+    padding: 7px 5px;
+    border-radius: 9px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  .consent-decline {
+    margin-inline: -14px;
+    padding: 0 10px 9px;
+    font-size: 0.64rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-page *,
+  .consent-page *::before,
+  .consent-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

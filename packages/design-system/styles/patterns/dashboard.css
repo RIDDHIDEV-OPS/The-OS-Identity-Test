@@ -1,0 +1,29 @@
+/* ==========================================================================
+   @os/design-system — Dashboard Grid Layout Pattern
+   ========================================================================== */
+
+.os-dashboard-layout {
+  width: min(100% - 48px, var(--container-shell));
+  margin: 0 auto;
+  padding: 38px 0 52px;
+}
+
+.os-dashboard-grid {
+  display: grid;
+  gap: 18px 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.os-dashboard-span-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 800px) {
+  .os-dashboard-layout {
+    width: min(100% - 36px, var(--container-shell));
+  }
+
+  .os-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,25 @@
+/* ==========================================================================
+   @os/design-system — Dark Theme (Deliberate Opt-In Extension)
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161412;
+  --foreground: #f4efe6;
+  --primary: #e65a37;
+  --primary-deep: #d6421d;
+  --primary-foreground: #161412;
+  --card: #1f1b18;
+  --card-foreground: #f4efe6;
+  --secondary: #2a2420;
+  --muted: #24201c;
+  --muted-foreground: #a89e92;
+  --accent: #36221b;
+  --border: rgb(244 239 230 / 12%);
+  --input: rgb(244 239 230 / 18%);
+  --grid-line: rgb(244 239 230 / 4%);
+  --surface-glass-top: rgb(31 27 24 / 90%);
+  --surface-glass-bottom: rgb(22 20 18 / 95%);
+  --surface-input: rgb(22 20 18 / 82%);
+  --glow-vermilion: rgb(230 90 55 / 11%);
+}

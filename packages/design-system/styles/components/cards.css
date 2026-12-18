@@ -1,0 +1,163 @@
+/* ==========================================================================
+   @os/design-system — Card & Surface Component Styles
+   ========================================================================== */
+
+.os-card {
+  padding: var(--pad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--surface-glass-top),
+    var(--surface-glass-bottom)
+  );
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+}
+
+.os-card--tall {
+  min-height: 606px;
+}
+
+.os-card--compact {
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-paper);
+}
+
+.os-card-header {
+  display: grid;
+  gap: 6px;
+}
+
+.os-card-title {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-tight);
+}
+
+.os-card-description {
+  color: var(--muted-foreground);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.os-card-footer {
+  margin-top: var(--space-6);
+}
+
+/* Account Selection List (Account Chooser / Identity Switcher) */
+.os-account-list {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.os-account-item {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-input);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.os-account-item:hover {
+  border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+.os-account-btn {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.os-account-btn:hover {
+  background: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+.os-account-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--primary-deep);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.os-account-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.os-account-copy strong,
+.os-account-copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-account-copy strong {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.os-account-copy span {
+  color: var(--muted-foreground);
+  font-size: 0.76rem;
+}
+
+.os-account-forget {
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.os-account-forget:hover {
+  background: color-mix(in oklab, var(--destructive) 7%, var(--background));
+  color: var(--destructive);
+}
+
+@media (max-width: 480px) {
+  .os-card {
+    padding: 24px 20px;
+    border-radius: var(--radius-2xl);
+  }
+
+  .os-card--tall {
+    min-height: 542px;
+  }
+}

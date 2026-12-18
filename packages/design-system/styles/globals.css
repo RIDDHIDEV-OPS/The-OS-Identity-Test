@@ -1,0 +1,98 @@
+/* ==========================================================================
+   @os/design-system — Global Styles & Paper & Vermilion Entry
+   ========================================================================== */
+
+@import "../tokens/colors.css";
+@import "../tokens/typography.css";
+@import "../tokens/spacing.css";
+@import "../tokens/radius.css";
+@import "../tokens/shadows.css";
+@import "../tokens/sizing.css";
+@import "../tokens/motion.css";
+@import "../themes/light.css";
+@import "../themes/dark.css";
+@import "../themes/brand.css";
+@import "./reset.css";
+
+:root:has(.os-page) {
+  font: 18px/145% var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 1024px) {
+  :root:has(.os-page) {
+    font-size: 16px;
+  }
+}
+
+/* Break out of legacy #root width constraints on Paper & Vermilion shells */
+#root:has(.os-page) {
+  width: 100%;
+  max-width: none;
+  border-inline: 0;
+  text-align: left;
+}
+
+.os-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 44%, var(--glow-vermilion), transparent 42%),
+    var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.os-grid-bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-cell-size) var(--grid-cell-size);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+  pointer-events: none;
+}
+
+.os-page a:focus-visible,
+.os-page button:focus-visible,
+.os-page input:focus-visible,
+.os-page select:focus-visible,
+.os-page textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.os-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: var(--radius-pill);
+  animation: os-spin var(--duration-spin) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-page *,
+  .os-page *::before,
+  .os-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .os-spinner {
+    animation-duration: var(--duration-spin-reduced);
+  }
+}

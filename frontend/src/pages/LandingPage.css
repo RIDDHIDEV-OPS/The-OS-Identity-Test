@@ -1,0 +1,67 @@
+.landing-page {
+  --background: #faf6ee;
+  --foreground: #1a1612;
+  --primary: #d6421d;
+  --primary-deep: #b8341a;
+  --card: #f2ebdd;
+  --secondary: #e3d8c3;
+  --muted: #ece4d4;
+  --muted-foreground: #5e554a;
+  --accent: #f3dccf;
+  --destructive: #b42318;
+  --destructive-foreground: #faf6ee;
+  --border: rgb(26 22 18 / 12%);
+  --input: rgb(26 22 18 / 16%);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+}
+
+#root:has(.landing-page) {
+  width: 100%;
+  max-width: none;
+  border-inline: 0;
+  text-align: left;
+}
+
+.landing-grid {
+  background-image:
+    linear-gradient(to right, rgb(26 22 18 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(26 22 18 / 5%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+.landing-orbit {
+  background:
+    radial-gradient(ellipse at 70% 40%, rgb(214 66 29 / 10%), transparent 58%),
+    radial-gradient(ellipse at 20% 75%, rgb(227 216 195 / 60%), transparent 52%);
+  filter: blur(2px);
+  z-index: -1;
+}
+
+.landing-paper-shadow {
+  box-shadow: 0 6px 20px color-mix(in oklab, #1a1612 7%, transparent);
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page *,
+  .landing-page *::before,
+  .landing-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

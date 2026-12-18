@@ -1,0 +1,14 @@
+/* ==========================================================================
+   @os/design-system — Shadow & Elevation Tokens
+   ========================================================================== */
+
+:root {
+  --shadow-none: none;
+  --shadow-paper: 0 6px 20px color-mix(in oklab, #1a1612 7%, transparent);
+  --shadow-card: 0 18px 48px color-mix(in oklab, #1a1612 9%, transparent);
+  --shadow-popover: 0 14px 36px -8px color-mix(in oklab, #1a1612 14%, transparent);
+  --shadow-cta-hover: 0 10px 24px -14px color-mix(in oklab, var(--primary) 70%, transparent);
+  --shadow-glow-hover: 0 18px 40px -18px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-focus-ring: 0 0 0 3px color-mix(in oklab, var(--primary) 16%, transparent);
+  --shadow-dot-halo: 0 0 0 4px var(--accent);
+}

@@ -1,0 +1,508 @@
+.identity-login-page {
+  --background: #faf6ee;
+  --foreground: #1a1612;
+  --primary: #d6421d;
+  --primary-deep: #b8341a;
+  --card: #f2ebdd;
+  --secondary: #e3d8c3;
+  --muted: #ece4d4;
+  --muted-foreground: #5e554a;
+  --accent: #f3dccf;
+  --destructive: #b42318;
+  --destructive-foreground: #faf6ee;
+  --border: rgb(26 22 18 / 12%);
+  --input: rgb(26 22 18 / 16%);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 44%, rgb(214 66 29 / 7%), transparent 42%),
+    var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+#root:has(.identity-login-page) {
+  width: 100%;
+  max-width: none;
+  border-inline: 0;
+  text-align: left;
+}
+
+.identity-login-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(26 22 18 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(26 22 18 / 4%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+  pointer-events: none;
+}
+
+.identity-login-header,
+.identity-login-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 48px, 1120px);
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.identity-login-header {
+  padding-block: 26px;
+}
+
+.identity-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.identity-brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--background);
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1;
+}
+
+.identity-brand-name {
+  display: grid;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.05;
+}
+
+.identity-brand-name span + span {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.identity-login-header-label,
+.identity-login-eyebrow {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.identity-login-layout {
+  position: relative;
+  display: grid;
+  width: min(100% - 48px, 1040px);
+  flex: 1;
+  align-items: center;
+  gap: clamp(40px, 8vw, 112px);
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+  margin: 0 auto;
+  padding-block: 52px 72px;
+}
+
+.identity-login-intro h1 {
+  margin: 20px 0 0;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6vw, 5.3rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.identity-login-intro h1 em {
+  color: var(--primary);
+  font-weight: 400;
+}
+
+.identity-login-description {
+  max-width: 470px;
+  margin-top: 24px;
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.identity-login-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.identity-login-note span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--accent);
+}
+
+.identity-login-card {
+  padding: clamp(26px, 4vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgb(250 246 238 / 92%), rgb(242 235 221 / 96%));
+  box-shadow: 0 18px 48px color-mix(in oklab, #1a1612 9%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.identity-login-card-heading h2 {
+  margin: 8px 0 5px;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 2.45rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.identity-login-card-heading > p:last-child {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.identity-login-switch-notice {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in oklab, var(--primary) 24%, transparent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.identity-login-form {
+  display: grid;
+  gap: 19px;
+  margin-top: 28px;
+}
+
+.identity-login-field {
+  display: grid;
+  gap: 8px;
+}
+
+.identity-login-field label,
+.identity-login-label-row label {
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.identity-login-field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  outline: none;
+  background: rgb(250 246 238 / 82%);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.identity-login-field input::placeholder {
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+.identity-login-field input:focus-visible {
+  border-color: var(--primary);
+  background: var(--background);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 16%, transparent);
+}
+
+.identity-login-field input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.identity-login-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.identity-login-label-row a,
+.identity-login-create a,
+.identity-login-verification button {
+  color: var(--primary-deep);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 38%, transparent);
+  text-underline-offset: 3px;
+}
+
+.identity-login-label-row a:hover,
+.identity-login-create a:hover,
+.identity-login-verification button:hover:not(:disabled) {
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
+
+.identity-login-password {
+  position: relative;
+}
+
+.identity-login-password input {
+  padding-right: 64px;
+}
+
+.identity-login-password button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  padding: 4px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.identity-login-password button:hover:not(:disabled) {
+  color: var(--primary-deep);
+}
+
+.identity-login-error {
+  padding: 11px 13px;
+  border: 1px solid color-mix(in oklab, var(--destructive) 24%, transparent);
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--destructive) 7%, var(--background));
+  color: var(--destructive);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.identity-login-submit {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--background);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.identity-login-submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+.identity-login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--primary-deep);
+  box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+.identity-login-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.identity-login-create {
+  margin-top: 21px;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.identity-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 14px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.identity-login-divider::before,
+.identity-login-divider::after {
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+  content: "";
+}
+
+.identity-login-verification {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.identity-login-verification button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+.identity-login-verification button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  text-decoration: none;
+}
+
+.identity-login-footer {
+  gap: 16px;
+  padding-block: 20px 24px;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+
+.identity-login-footer a {
+  color: var(--foreground);
+  text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  text-underline-offset: 4px;
+}
+
+.identity-login-footer a:hover {
+  color: var(--primary-deep);
+}
+
+.identity-login-loading {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  color: var(--muted-foreground);
+}
+
+.identity-login-loading p {
+  font-size: 0.92rem;
+}
+
+.identity-login-loading .identity-brand-mark {
+  width: 48px;
+  height: 48px;
+  font-size: 31px;
+}
+
+.identity-login-page a:focus-visible,
+.identity-login-page button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .identity-login-layout {
+    width: min(100% - 40px, 520px);
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 38px 56px;
+  }
+
+  .identity-login-intro h1 {
+    font-size: clamp(3rem, 10vw, 4.2rem);
+  }
+
+  .identity-login-description {
+    margin-top: 16px;
+    font-size: 0.98rem;
+  }
+
+  .identity-login-note {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .identity-login-header,
+  .identity-login-footer {
+    width: calc(100% - 36px);
+  }
+
+  .identity-login-header {
+    padding-block: 18px;
+  }
+
+  .identity-login-header-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .identity-login-layout {
+    width: calc(100% - 36px);
+    gap: 27px;
+    padding-block: 28px 40px;
+  }
+
+  .identity-login-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .identity-login-footer {
+    align-items: flex-start;
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-login-page *,
+  .identity-login-page *::before,
+  .identity-login-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

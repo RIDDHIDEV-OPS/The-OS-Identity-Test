@@ -1,0 +1,99 @@
+/* ==========================================================================
+   @os/design-system — Dialog, Dropdown & Tooltip Styles
+   ========================================================================== */
+
+.os-dialog-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in oklab, #1a1612 45%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.os-dialog {
+  width: min(100%, 480px);
+  padding: var(--space-7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--background);
+  box-shadow: var(--shadow-card);
+  animation: os-fade-up var(--duration-normal) var(--ease-out);
+}
+
+.os-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.os-dialog-body {
+  margin-top: var(--space-4);
+}
+
+.os-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.os-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.os-dropdown-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: var(--shadow-popover);
+}
+
+.os-dropdown-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.os-dropdown-item:hover {
+  background: var(--accent);
+}
+
+.os-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.os-tooltip-content {
+  position: absolute;
+  z-index: 45;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
