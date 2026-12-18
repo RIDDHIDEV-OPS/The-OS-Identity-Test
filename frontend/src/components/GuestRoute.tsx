@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import { LoadingScreen } from "@os/design-system";
 import { useAuth } from "../hooks/useAuth";
 import { getOAuthConsentReturnToFromSearch } from "../utils/oauthContinuation";
 
@@ -14,13 +15,7 @@ export default function GuestRoute({
   const location = useLocation();
 
   if (status === "loading") {
-    return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Verifying your session</h2>
-        <p role="status">Please wait...</p>
-      </main>
-    );
+    return <LoadingScreen message="Verifying your session..." />;
   }
 
   if (status === "authenticated") {

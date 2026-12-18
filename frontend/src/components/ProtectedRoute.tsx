@@ -1,7 +1,11 @@
-
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import {
+  Button,
+  LoadingScreen,
+  SplitLayout,
+} from "@os/design-system";
 import { useAuth } from "../hooks/useAuth";
 import {
   getOAuthConsentReturnToFromSearch,
@@ -10,7 +14,6 @@ import {
 
 interface ProtectedRouteProps {
   children: ReactNode;
-
   mode?: "authenticated" | "mfa";
 }
 
@@ -45,16 +48,7 @@ export default function ProtectedRoute({
 
   // Wait until authentication checks are complete.
   if (status === "loading") {
-    return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Verifying your session</h2>
-
-        <p role="status">
-          Please wait...
-        </p>
-      </main>
-    );
+    return <LoadingScreen message="Verifying your session..." />;
   }
 
   // Redirect unauthenticated users to login.
@@ -70,35 +64,55 @@ export default function ProtectedRoute({
   // Restrict access until email verification is complete.
   if (status === "unverified") {
     return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Email verification required</h2>
+      <SplitLayout
+        brandSlot={
+          <Link className="os-brand" to="/" aria-label="The OS Identity home">
+            <span className="os-brand-mark" aria-hidden="true">O</span>
+            <span className="os-brand-name">
+              <span>The OS</span>
+              <span>IDENTITY</span>
+            </span>
+          </Link>
+        }
+        eyebrow="ACCOUNT ACCESS"
+        headline="Verify your"
+        headlineAccent="email first."
+        description="Please verify your email address before accessing your account across the ecosystem."
+        statusNote="Email confirmation required"
+        footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      >
+        <div className="os-card-header">
+          <p className="os-eyebrow">VERIFICATION REQUIRED</p>
+          <h2 className="os-card-title">Email verification required</h2>
+          <p className="os-card-description">
+            Please verify your email address before accessing your account.
+          </p>
+        </div>
 
-        <p>
-          Please verify your email address before
-          accessing your account.
-        </p>
+        <div className="os-form">
+          {actionError && (
+            <p className="os-alert os-alert--error" role="alert">
+              {actionError}
+            </p>
+          )}
 
-        <button
-          type="button"
-          onClick={() => void refreshAuthState()}
-        >
-          Check verification status
-        </button>
+          <Button
+            variant="primary"
+            fullWidth
+            onClick={() => void refreshAuthState()}
+          >
+            Check verification status
+          </Button>
 
-        <p>
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            fullWidth
             onClick={() => void handleLogout()}
           >
             Sign out
-          </button>
-        </p>
-
-        {actionError && (
-          <p role="alert">{actionError}</p>
-        )}
-      </main>
+          </Button>
+        </div>
+      </SplitLayout>
     );
   }
 
@@ -115,40 +129,63 @@ export default function ProtectedRoute({
   // Handle authentication validation failures.
   if (status === "error") {
     return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Authentication unavailable</h2>
+      <SplitLayout
+        brandSlot={
+          <Link className="os-brand" to="/" aria-label="The OS Identity home">
+            <span className="os-brand-mark" aria-hidden="true">O</span>
+            <span className="os-brand-name">
+              <span>The OS</span>
+              <span>IDENTITY</span>
+            </span>
+          </Link>
+        }
+        eyebrow="SESSION STATUS"
+        headline="Authentication"
+        headlineAccent="unavailable."
+        description="We could not validate your current session. Retry below or sign out to start fresh."
+        statusNote="Central identity verification"
+        footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      >
+        <div className="os-card-header">
+          <p className="os-eyebrow">SESSION CHECK</p>
+          <h2 className="os-card-title">Authentication unavailable</h2>
+          <p className="os-card-description">
+            Unable to validate your authentication right now.
+          </p>
+        </div>
 
-        <p role="alert">
-          {error ||
-            "Unable to validate your authentication."}
-        </p>
+        <div className="os-form">
+          <p className="os-alert os-alert--error" role="alert">
+            {error || "Unable to validate your authentication."}
+          </p>
 
-        <button
-          type="button"
-          onClick={() => void refreshAuthState()}
-        >
-          Try again
-        </button>
+          {actionError && (
+            <p className="os-alert os-alert--error" role="alert">
+              {actionError}
+            </p>
+          )}
 
-        <p>
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            fullWidth
+            onClick={() => void refreshAuthState()}
+          >
+            Try again
+          </Button>
+
+          <Button
+            variant="secondary"
+            fullWidth
             onClick={() => void handleLogout()}
           >
             Sign out
-          </button>
-        </p>
-
-        {actionError && (
-          <p role="alert">{actionError}</p>
-        )}
-      </main>
+          </Button>
+        </div>
+      </SplitLayout>
     );
   }
 
-  // Allow partially authenticated users
-  // to complete MFA verification.
+  // Allow partially authenticated users to complete MFA verification.
   if (status === "mfa_required") {
     if (mode === "mfa") {
       return <>{children}</>;
@@ -168,13 +205,29 @@ export default function ProtectedRoute({
 
   // Fail closed for unexpected authentication states.
   return (
-    <main>
-      <h1>The OS — Identity</h1>
-      <h2>Access unavailable</h2>
-
-      <p>
-        Unable to determine your authentication status.
-      </p>
-    </main>
+    <SplitLayout
+      brandSlot={
+        <Link className="os-brand" to="/" aria-label="The OS Identity home">
+          <span className="os-brand-mark" aria-hidden="true">O</span>
+          <span className="os-brand-name">
+            <span>The OS</span>
+            <span>IDENTITY</span>
+          </span>
+        </Link>
+      }
+      eyebrow="SESSION STATUS"
+      headline="Access"
+      headlineAccent="unavailable."
+      description="Unable to determine your authentication status."
+      footerLeft={<Link to="/">Back to The OS Identity</Link>}
+    >
+      <div className="os-card-header">
+        <p className="os-eyebrow">ACCESS CHECK</p>
+        <h2 className="os-card-title">Access unavailable</h2>
+        <p className="os-card-description">
+          Unable to determine your authentication status.
+        </p>
+      </div>
+    </SplitLayout>
   );
 }

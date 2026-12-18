@@ -6,6 +6,14 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  Button,
+  Input,
+  LoadingScreen,
+  SplitLayout,
+} from "@os/design-system";
 import { useAuth } from "../hooks/useAuth";
 import { supabase } from "../config/supabase";
 import { signIn } from "../services/auth.service";
@@ -40,16 +48,11 @@ export default function PasswordSignInPage() {
   const hasSeparateDisplayName =
     displayName.length > 0 && displayName !== email;
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   if (status === "loading") {
-    return (
-      <main className="account-chooser">
-        <p role="status">Checking your sign-in status...</p>
-      </main>
-    );
+    return <LoadingScreen message="Checking your sign-in status..." />;
   }
 
   if (status === "authenticated" && !email) {
@@ -110,7 +113,7 @@ export default function PasswordSignInPage() {
         rememberAccount(data.session.user);
       } catch {
         rememberWarning =
-          "You are signed in, but this browser could not update its remembered accounts."
+          "You are signed in, but this browser could not update its remembered accounts.";
       }
 
       if (
@@ -143,82 +146,103 @@ export default function PasswordSignInPage() {
   }
 
   return (
-    <main className="account-chooser">
-      <div className="account-chooser-brand">The OS Identity</div>
-      <h1>Welcome back</h1>
-      <p className="account-selected-identity">
-        {hasSeparateDisplayName ? (
-          <>
-            Signing in as <strong>{displayName}</strong>
-            <br />
-            {email}
-          </>
-        ) : (
-          <>
-            Enter the password for <strong>{email}</strong>.
-          </>
-        )}
-      </p>
+    <SplitLayout
+      brandSlot={
+        <Link className="os-brand" to="/" aria-label="The OS Identity home">
+          <span className="os-brand-mark" aria-hidden="true">O</span>
+          <span className="os-brand-name">
+            <span>The OS</span>
+            <span>IDENTITY</span>
+          </span>
+        </Link>
+      }
+      headerLabel="CENTRAL IDENTITY"
+      eyebrow="PASSWORD VERIFICATION"
+      headline="Welcome"
+      headlineAccent="back."
+      description="Enter your password to confirm your identity and continue to your connected apps."
+      statusNote="Cross-domain sign-in for connected apps"
+      footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      footerRight="One sign-in across your connected apps"
+    >
+      <div className="os-card-header">
+        <p className="os-eyebrow">THE OS IDENTITY</p>
+        <h2 className="os-card-title">Welcome back</h2>
+        <p className="os-card-description">
+          {hasSeparateDisplayName ? (
+            <>
+              Signing in as <strong>{displayName}</strong> ({email})
+            </>
+          ) : (
+            <>
+              Enter the password for <strong>{email}</strong>.
+            </>
+          )}
+        </p>
+      </div>
 
       {status === "authenticated" && (
-        <p className="account-switch-notice" role="status">
+        <p
+          className="os-alert os-alert--info"
+          role="status"
+          style={{ marginTop: "18px" }}
+        >
           Signing in will switch this browser to this account.
         </p>
       )}
 
-      <form className="account-password-form" onSubmit={handleSubmit}>
-        <label htmlFor="account-password">Password</label>
-        <div className="account-password-field">
-          <input
-            id="account-password"
-            type={showPassword ? "text" : "password"}
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            disabled={loading}
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((visible) => !visible)}
-            disabled={loading}
-          >
-            {showPassword ? "Hide" : "Show"}
-          </button>
-        </div>
-
-        {error && <p role="alert" className="account-error">{error}</p>}
-
-        <button
-          className="account-primary-action"
-          type="submit"
+      <form className="os-form" onSubmit={handleSubmit}>
+        <Input
+          id="account-password"
+          label="Password"
+          type="password"
+          allowPasswordToggle
+          autoComplete="current-password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
           disabled={loading}
+          placeholder="Enter your password"
+          labelAction={
+            <Link
+              className="os-link"
+              to={withOAuthConsentReturnTo(
+                "/forgot-password?switch_account=1",
+                returnTo
+              )}
+              state={{ email }}
+            >
+              Forgot password?
+            </Link>
+          }
+        />
+
+        {error && (
+          <p role="alert" className="os-alert os-alert--error">
+            {error}
+          </p>
+        )}
+
+        <Button
+          type="submit"
+          variant="primary"
+          fullWidth
+          disabled={loading}
+          icon={!loading ? <ArrowRightIcon /> : undefined}
         >
           {loading ? "Signing in..." : "Continue"}
-        </button>
+        </Button>
       </form>
 
-      <div className="account-chooser-actions">
+      <p className="os-card-meta">
         <Link
-          className="account-secondary-action"
-          to={withOAuthConsentReturnTo(
-            "/forgot-password?switch_account=1",
-            returnTo
-          )}
-          state={{ email }}
+          className="os-link os-back-link"
+          to={withOAuthConsentReturnTo("/account-chooser", returnTo)}
         >
-          Forgot password?
-        </Link>
-        <Link
-          className="account-secondary-action"
-          to={withOAuthConsentReturnTo(
-            "/account-chooser",
-            returnTo
-          )}
-        >
+          <ArrowLeftIcon />
           Back to account chooser
         </Link>
-      </div>
-    </main>
+      </p>
+    </SplitLayout>
   );
 }

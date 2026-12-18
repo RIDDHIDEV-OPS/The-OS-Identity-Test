@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import {
+  Button,
+  LoadingScreen,
+  SplitLayout,
+} from "@os/design-system";
 import { useAuth } from "../hooks/useAuth";
 import { getCurrentConsent } from "../services/consent.service";
 
@@ -45,34 +50,49 @@ export default function ConsentGate({
   }, [retryCount, user?.id]);
 
   if (status === "loading") {
-    return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Checking consent preferences</h2>
-        <p role="status">Please wait...</p>
-      </main>
-    );
+    return <LoadingScreen message="Checking consent preferences..." />;
   }
 
   if (status === "error") {
     return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Unable to verify consent</h2>
-        <p role="alert">
-          Account access is blocked until your consent status
-          can be confirmed. Please try again.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setStatus("loading");
-            setRetryCount((count) => count + 1);
-          }}
-        >
-          Try again
-        </button>
-      </main>
+      <SplitLayout
+        brandSlot={
+          <Link className="os-brand" to="/" aria-label="The OS Identity home">
+            <span className="os-brand-mark" aria-hidden="true">O</span>
+            <span className="os-brand-name">
+              <span>The OS</span>
+              <span>IDENTITY</span>
+            </span>
+          </Link>
+        }
+        eyebrow="CONSENT CHECK"
+        headline="Unable to"
+        headlineAccent="verify consent."
+        description="Account access is paused until your shared policy consent status can be confirmed."
+        footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      >
+        <div className="os-card-header">
+          <p className="os-eyebrow">CONSENT GATE</p>
+          <h2 className="os-card-title">Unable to verify consent</h2>
+          <p className="os-card-description">
+            Account access is blocked until your consent status can be
+            confirmed. Please try again.
+          </p>
+        </div>
+
+        <div className="os-form">
+          <Button
+            variant="primary"
+            fullWidth
+            onClick={() => {
+              setStatus("loading");
+              setRetryCount((count) => count + 1);
+            }}
+          >
+            Try again
+          </Button>
+        </div>
+      </SplitLayout>
     );
   }
 

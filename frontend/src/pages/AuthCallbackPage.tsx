@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowLeftIcon,
+  SplitLayout,
+} from "@os/design-system";
 import { supabase } from "../config/supabase";
 import {
   getOAuthConsentReturnToFromSearch,
@@ -168,28 +172,59 @@ export default function AuthCallbackPage() {
   }, [navigate]);
 
   return (
-    <main>
-      <h1>The OS — Identity</h1>
-
+    <SplitLayout
+      brandSlot={
+        <Link className="os-brand" to="/" aria-label="The OS Identity home">
+          <span className="os-brand-mark" aria-hidden="true">O</span>
+          <span className="os-brand-name">
+            <span>The OS</span>
+            <span>IDENTITY</span>
+          </span>
+        </Link>
+      }
+      headerLabel="CENTRAL IDENTITY"
+      eyebrow="AUTHENTICATION CALLBACK"
+      headline={error ? "Verification" : "Completing"}
+      headlineAccent={error ? "unsuccessful." : "authentication."}
+      description={
+        error
+          ? "The verification link could not be completed. Request a fresh link or return to sign in."
+          : "Please wait while we securely verify your confirmation token and prepare your session."
+      }
+      statusNote="Cross-browser token verification"
+      footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      footerRight="One sign-in across your connected apps"
+    >
       {error ? (
         <>
-          <h2>Authentication unsuccessful</h2>
+          <div className="os-card-header">
+            <p className="os-eyebrow">VERIFICATION ERROR</p>
+            <h2 className="os-card-title">Authentication unsuccessful</h2>
+          </div>
 
-          <p role="alert" style={{ color: "red" }}>
-            {error}
+          <div className="os-form">
+            <p className="os-alert os-alert--error" role="alert">
+              {error}
+            </p>
+          </div>
+
+          <p className="os-card-meta">
+            <Link className="os-link os-back-link" to={loginPath}>
+              <ArrowLeftIcon />
+              Return to sign in
+            </Link>
           </p>
-
-          <Link to={loginPath}>Return to sign in</Link>
         </>
       ) : (
-        <>
-          <h2>Completing authentication</h2>
-
-          <p role="status">
-            Please wait while we verify your session.
-          </p>
-        </>
+        <div
+          className="os-loading-screen"
+          style={{ minHeight: "260px" }}
+          role="status"
+        >
+          <span className="os-spinner" aria-hidden="true" />
+          <p>Please wait while we verify your session...</p>
+        </div>
       )}
-    </main>
+    </SplitLayout>
   );
 }

@@ -5,6 +5,14 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  Badge,
+  Button,
+  LoadingScreen,
+  SplitLayout,
+} from "@os/design-system";
 import { useAuth } from "../hooks/useAuth";
 import { getCurrentConsent } from "../services/consent.service";
 import { supabase } from "../config/supabase";
@@ -267,70 +275,118 @@ export default function OAuthConsentPage() {
     }
   }
 
+  const brandSlot = (
+    <Link className="os-brand" to="/" aria-label="The OS Identity home">
+      <span className="os-brand-mark" aria-hidden="true">O</span>
+      <span className="os-brand-name">
+        <span>The OS</span>
+        <span>IDENTITY</span>
+      </span>
+    </Link>
+  );
+
   if (!authorizationId || invalidAccountChoice) {
     return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Authorization request unavailable</h2>
-        <p role="alert">
-          This authorization request is missing or malformed.
-          Return to the application and start sign-in again.
+      <SplitLayout
+        brandSlot={brandSlot}
+        eyebrow="OAUTH AUTHORIZATION"
+        headline="Authorization"
+        headlineAccent="unavailable."
+        description="This authorization request is missing or malformed. Return to the application and start sign-in again."
+        footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      >
+        <div className="os-card-header">
+          <p className="os-eyebrow">INVALID REQUEST</p>
+          <h2 className="os-card-title">Authorization request unavailable</h2>
+        </div>
+
+        <div className="os-form">
+          <p className="os-alert os-alert--error" role="alert">
+            This authorization request is missing or malformed. Return to the
+            application and start sign-in again.
+          </p>
+        </div>
+
+        <p className="os-card-meta">
+          <Link className="os-link os-back-link" to="/login">
+            <ArrowLeftIcon />
+            Return to sign in
+          </Link>
         </p>
-        <Link to="/login">Return to sign in</Link>
-      </main>
+      </SplitLayout>
     );
   }
 
   if (status === "loading" || status === "unauthenticated") {
-    return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Checking authorization request</h2>
-        <p role="status">Please wait...</p>
-      </main>
-    );
+    return <LoadingScreen message="Checking authorization request..." />;
   }
 
   if (status !== "authenticated") {
     return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Additional verification required</h2>
-        <p role="alert">
-          Complete email verification, password recovery, or
-          additional security checks before continuing. Then
-          restart sign-in from the requesting application.
-        </p>
-      </main>
+      <SplitLayout
+        brandSlot={brandSlot}
+        eyebrow="OAUTH AUTHORIZATION"
+        headline="Additional"
+        headlineAccent="verification."
+        description="Complete email verification, password recovery, or security checks before continuing."
+        footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      >
+        <div className="os-card-header">
+          <p className="os-eyebrow">SECURITY CHECK</p>
+          <h2 className="os-card-title">Additional verification required</h2>
+        </div>
+
+        <div className="os-form">
+          <p className="os-alert os-alert--info" role="alert">
+            Complete email verification, password recovery, or additional
+            security checks before continuing. Then restart sign-in from the
+            requesting application.
+          </p>
+        </div>
+      </SplitLayout>
     );
   }
 
   if (!requestState || requestState.key !== requestKey) {
-    return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Checking authorization request</h2>
-        <p role="status">Please wait...</p>
-      </main>
-    );
+    return <LoadingScreen message="Checking authorization request..." />;
   }
 
   if (requestState.kind === "error") {
     return (
-      <main>
-        <h1>The OS — Identity</h1>
-        <h2>Unable to continue</h2>
-        <p role="alert">{requestState.message}</p>
-        <button
-          type="button"
-          onClick={() => setRetryCount((count) => count + 1)}
-        >
-          Try again
-        </button>
-        <p>
-          <Link to="/login">Return to sign in</Link>
+      <SplitLayout
+        brandSlot={brandSlot}
+        eyebrow="OAUTH AUTHORIZATION"
+        headline="Unable to"
+        headlineAccent="continue."
+        description="We could not load this application authorization request."
+        footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      >
+        <div className="os-card-header">
+          <p className="os-eyebrow">REQUEST ERROR</p>
+          <h2 className="os-card-title">Unable to continue</h2>
+        </div>
+
+        <div className="os-form">
+          <p className="os-alert os-alert--error" role="alert">
+            {requestState.message}
+          </p>
+
+          <Button
+            variant="primary"
+            fullWidth
+            onClick={() => setRetryCount((count) => count + 1)}
+          >
+            Try again
+          </Button>
+        </div>
+
+        <p className="os-card-meta">
+          <Link className="os-link os-back-link" to="/login">
+            <ArrowLeftIcon />
+            Return to sign in
+          </Link>
         </p>
-      </main>
+      </SplitLayout>
     );
   }
 
@@ -341,64 +397,100 @@ export default function OAuthConsentPage() {
     .filter(Boolean);
 
   return (
-    <main>
-      <h1>The OS — Identity</h1>
-      <h2>Authorize application</h2>
-
-      <p>
-        <strong>{details.client.name}</strong> is requesting
-        access to sign you in.
-      </p>
+    <SplitLayout
+      brandSlot={brandSlot}
+      eyebrow="CONNECTED APP ACCESS"
+      headline="Authorize"
+      headlineAccent="this app."
+      description="Review the identity details requested below before granting sign-in access."
+      statusNote="Cross-domain OAuth consent"
+      footerLeft={<Link to="/">Back to The OS Identity</Link>}
+      footerRight="One sign-in across your connected apps"
+    >
+      <div className="os-card-header">
+        <p className="os-eyebrow">THE OS IDENTITY</p>
+        <h2 className="os-card-title">Authorize application</h2>
+        <p className="os-card-description">
+          <strong>{details.client.name}</strong> is requesting access to sign
+          you in.
+        </p>
+      </div>
 
       {user?.email && (
-        <p>
-          You are signed in as <strong>{user.email}</strong>.
-        </p>
+        <div style={{ marginTop: "14px" }}>
+          <Badge tone="primary">Signed in as {user.email}</Badge>
+        </div>
       )}
 
       {rememberAccountWarning && (
-        <p role="status">{rememberAccountWarning}</p>
+        <p
+          className="os-alert os-alert--info"
+          role="status"
+          style={{ marginTop: "14px" }}
+        >
+          {rememberAccountWarning}
+        </p>
       )}
 
-      <h3>Information requested</h3>
-      {scopes.length > 0 ? (
-        <ul>
-          {scopes.map((scope) => (
-            <li key={scope}>
-              <strong>{scope}</strong>: {describeScope(scope)}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>This application did not request identity scopes.</p>
-      )}
+      <div
+        className="os-alert os-alert--muted"
+        style={{ marginTop: "18px", display: "grid", gap: "10px" }}
+      >
+        <strong style={{ color: "var(--foreground)" }}>
+          Information requested
+        </strong>
+        {scopes.length > 0 ? (
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: "18px",
+              display: "grid",
+              gap: "6px",
+            }}
+          >
+            {scopes.map((scope) => (
+              <li key={scope}>
+                <strong style={{ color: "var(--foreground)" }}>{scope}:</strong>{" "}
+                {describeScope(scope)}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>This application did not request identity scopes.</p>
+        )}
+      </div>
 
-      <p>
-        Approving shares only the identity information listed
-        above. It does not grant access to the application’s
-        product features or data.
+      <p className="os-field-hint" style={{ marginTop: "14px" }}>
+        Approving shares only the identity information listed above. It does not
+        grant access to the application’s product features or data.
       </p>
 
-      {decisionError && (
-        <p role="alert">{decisionError}</p>
-      )}
+      <div className="os-form" style={{ marginTop: "20px" }}>
+        {decisionError && (
+          <p className="os-alert os-alert--error" role="alert">
+            {decisionError}
+          </p>
+        )}
 
-      <div>
-        <button
-          type="button"
+        <Button
+          variant="primary"
+          fullWidth
           onClick={() => void handleDecision("approve")}
           disabled={decision !== null}
+          icon={decision === null ? <ArrowRightIcon /> : undefined}
         >
           {decision === "approve" ? "Approving..." : "Approve"}
-        </button>
-        <button
-          type="button"
+        </Button>
+
+        <Button
+          variant="secondary"
+          fullWidth
           onClick={() => void handleDecision("deny")}
           disabled={decision !== null}
         >
           {decision === "deny" ? "Denying..." : "Deny"}
-        </button>
+        </Button>
       </div>
-    </main>
+    </SplitLayout>
   );
 }

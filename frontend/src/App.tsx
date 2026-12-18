@@ -5,6 +5,7 @@ import {
   Route,
   Link,
 } from "react-router-dom";
+import { SplitLayout } from "@os/design-system";
 
 // Central authentication infrastructure.
 import AuthProvider from "./context/AuthProvider";
@@ -32,19 +33,45 @@ import AccountPage from "./pages/AccountPage";
 // Temporary placeholder for upcoming interfaces.
 function PlaceholderPage({ title }: { title: string }) {
   return (
-    <main>
-      <h1>The OS — Identity</h1>
-      <h2>{title}</h2>
-      <p>This screen is under development.</p>
+    <SplitLayout
+      brandSlot={
+        <Link className="os-brand" to="/" aria-label="The OS Identity home">
+          <span className="os-brand-mark" aria-hidden="true">O</span>
+          <span className="os-brand-name">
+            <span>The OS</span>
+            <span>IDENTITY</span>
+          </span>
+        </Link>
+      }
+      eyebrow="THE OS IDENTITY"
+      headline={title}
+      description="This screen is currently being prepared in the Paper & Vermilion layout."
+      footerLeft={<Link to="/">Back to The OS Identity</Link>}
+    >
+      <div className="os-card-header">
+        <p className="os-eyebrow">STATUS</p>
+        <h2 className="os-card-title">{title}</h2>
+        <p className="os-card-description">
+          This screen is under development.
+        </p>
+      </div>
 
-      <nav>
-        <Link to="/login">Login</Link>
-        {" | "}
-        <Link to="/signup">Sign Up</Link>
-        {" | "}
-        <Link to="/account">Account</Link>
+      <nav
+        className="os-form"
+        aria-label="Quick navigation"
+        style={{ gap: "10px" }}
+      >
+        <Link className="os-btn os-btn--primary os-btn--full" to="/login">
+          Go to sign in
+        </Link>
+        <Link className="os-btn os-btn--secondary os-btn--full" to="/signup">
+          Create account
+        </Link>
+        <Link className="os-btn os-btn--outline os-btn--full" to="/account">
+          Account
+        </Link>
       </nav>
-    </main>
+    </SplitLayout>
   );
 }
 
