@@ -1,3 +1,5 @@
+import { resolveIdentityApiUrl } from "../utils/apiUrl";
+
 interface AccountLookupResponse {
   exists: boolean;
 }
@@ -5,7 +7,7 @@ interface AccountLookupResponse {
 export async function identityAccountExists(
   email: string
 ): Promise<boolean> {
-  const apiUrl = import.meta.env.VITE_API_URL?.trim();
+  const apiUrl = resolveIdentityApiUrl();
 
   if (!apiUrl) {
     throw new Error("The Identity API URL is not configured.");

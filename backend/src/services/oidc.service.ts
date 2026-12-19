@@ -15,6 +15,10 @@ interface OIDCDiscovery {
 }
 
 export async function getOIDCDiscovery(): Promise<OIDCDiscovery> {
+  if (!identityConfig.discoveryUrl) {
+    throw new Error("SUPABASE_URL is not configured");
+  }
+
   const response = await fetch(identityConfig.discoveryUrl, {
     signal: AbortSignal.timeout(10000),
     redirect: "error",

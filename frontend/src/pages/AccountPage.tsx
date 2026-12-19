@@ -277,13 +277,13 @@ export default function AccountPage() {
                   <p className="os-field-hint">Loading apps...</p>
                 ) : appsError ? (
                   <p className="os-field-hint">
-                    Apps unavailable right now.{" "}
+                    No connected apps available right now.{" "}
                     <button
                       type="button"
                       className="os-link os-account-inline-btn"
                       onClick={() => setAppsReloadTick((t) => t + 1)}
                     >
-                      Retry
+                      Refresh
                     </button>
                   </p>
                 ) : connectedApps && connectedApps.length > 0 ? (

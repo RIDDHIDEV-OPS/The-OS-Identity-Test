@@ -94,10 +94,13 @@ export function ConnectedAppsSection({
         )}
 
         {!loading && error && (
-          <div className="os-account-error-box" role="alert">
-            <p className="os-alert os-alert--error">{error}</p>
+          <div className="os-empty-state">
+            <p>No apps are connected to your identity right now.</p>
+            <p className="os-field-hint">
+              Connected ecosystem apps will appear here once linked and synced.
+            </p>
             <Button variant="secondary" size="sm" onClick={onRetry}>
-              Retry loading apps
+              Refresh
             </Button>
           </div>
         )}

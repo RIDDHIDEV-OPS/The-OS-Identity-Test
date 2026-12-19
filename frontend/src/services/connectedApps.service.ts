@@ -1,3 +1,5 @@
+import { resolveIdentityApiUrl } from "../utils/apiUrl";
+
 export interface ConnectedApp {
   client_id: string;
   client_name: string;
@@ -37,7 +39,7 @@ function isConnectedApp(value: unknown): value is ConnectedApp {
 export async function getConnectedApps(
   accessToken: string
 ): Promise<ConnectedApp[]> {
-  const apiUrl = import.meta.env.VITE_API_URL?.trim();
+  const apiUrl = resolveIdentityApiUrl();
 
   if (!apiUrl) {
     throw new Error("The Identity API URL is not configured.");
