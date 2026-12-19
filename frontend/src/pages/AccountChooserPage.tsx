@@ -11,6 +11,7 @@ import { useAuth } from "../hooks/useAuth";
 import {
   forgetAccount,
   getRememberedAccounts,
+  getSafeAvatarUrl,
   rememberAccount,
 } from "../services/rememberedAccounts.service";
 import type { RememberedAccount } from "../services/rememberedAccounts.service";
@@ -335,7 +336,14 @@ export default function AccountChooserPage() {
                 onClick={continueWithCurrentAccount}
               >
                 <span className="os-account-avatar" aria-hidden="true">
-                  {user.email.charAt(0).toUpperCase()}
+                  {getSafeAvatarUrl(user.user_metadata.avatar_url) ? (
+                    <img
+                      src={getSafeAvatarUrl(user.user_metadata.avatar_url)}
+                      alt=""
+                    />
+                  ) : (
+                    user.email.charAt(0).toUpperCase()
+                  )}
                 </span>
                 <span className="os-account-copy">
                   <strong>
@@ -358,7 +366,11 @@ export default function AccountChooserPage() {
                 onClick={() => selectRememberedAccount(account)}
               >
                 <span className="os-account-avatar" aria-hidden="true">
-                  {account.displayName.charAt(0).toUpperCase()}
+                  {account.avatarUrl ? (
+                    <img src={account.avatarUrl} alt="" />
+                  ) : (
+                    account.displayName.charAt(0).toUpperCase()
+                  )}
                 </span>
                 <span className="os-account-copy">
                   <strong>{account.displayName}</strong>

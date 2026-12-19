@@ -6,6 +6,21 @@ export interface RememberedAccount {
   userId: string;
   email: string;
   displayName: string;
+  avatarUrl?: string;
+}
+
+export function getSafeAvatarUrl(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  if (
+    trimmed.startsWith("data:image/") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://")
+  ) {
+    return trimmed;
+  }
+  return undefined;
 }
 
 function isRememberedAccount(
@@ -22,7 +37,8 @@ function isRememberedAccount(
     account.userId.length > 0 &&
     typeof account.email === "string" &&
     account.email.length > 0 &&
-    typeof account.displayName === "string"
+    typeof account.displayName === "string" &&
+    (account.avatarUrl === undefined || typeof account.avatarUrl === "string")
   );
 }
 
@@ -70,12 +86,20 @@ export function rememberAccount(user: User): RememberedAccount[] {
   const displayName =
     [firstName, lastName].filter(Boolean).join(" ") ||
     email.split("@")[0];
+  const avatarUrl =
+    getSafeAvatarUrl(metadata.avatar_url) ??
+    getSafeAvatarUrl(metadata.picture);
   const accounts = getRememberedAccounts().filter(
     (account) => account.userId !== user.id
   );
 
   const updatedAccounts = [
-    { userId: user.id, email, displayName },
+    {
+      userId: user.id,
+      email,
+      displayName,
+      ...(avatarUrl ? { avatarUrl } : {}),
+    },
     ...accounts,
   ];
 

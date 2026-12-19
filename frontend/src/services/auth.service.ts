@@ -71,6 +71,49 @@ export async function signOut() {
   });
 }
 
+// Sign out of all active sessions across devices
+export async function signOutAllDevices() {
+  return supabase.auth.signOut({
+    scope: "global",
+  });
+}
+
+// Update the authenticated user's profile metadata
+export async function updateUserProfile(
+  firstName: string,
+  lastName: string
+) {
+  return supabase.auth.updateUser({
+    data: {
+      first_name: firstName.trim(),
+      last_name: lastName.trim(),
+    },
+  });
+}
+
+// Update or remove the authenticated user's profile avatar image
+export async function updateUserAvatar(avatarUrl: string | null) {
+  return supabase.auth.updateUser({
+    data: {
+      avatar_url: avatarUrl,
+    },
+  });
+}
+
+// Request an email address change for the authenticated user
+export async function updateUserEmail(email: string) {
+  const callbackUrl = new URL(`${APP_URL}/auth/callback`);
+
+  return supabase.auth.updateUser(
+    {
+      email: email.trim(),
+    },
+    {
+      emailRedirectTo: callbackUrl.toString(),
+    }
+  );
+}
+
 // Retrieve the current browser session
 export async function getSession() {
   return supabase.auth.getSession();
