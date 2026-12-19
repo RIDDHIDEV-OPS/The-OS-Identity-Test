@@ -233,80 +233,9 @@ export default function AccountChooserPage() {
         </p>
       )}
 
-      {(status === "authenticated" && user?.email) ||
-      rememberedAccounts.length > 0 ? (
-        <ul className="os-account-list">
-          {status === "authenticated" && user?.email && (
-            <li className="os-account-item">
-              <button
-                className="os-account-btn"
-                type="button"
-                onClick={continueWithCurrentAccount}
-              >
-                <span className="os-account-avatar" aria-hidden="true">
-                  {user.email.charAt(0).toUpperCase()}
-                </span>
-                <span className="os-account-copy">
-                  <strong>
-                    {user.user_metadata.first_name
-                      ? `${user.user_metadata.first_name} ${user.user_metadata.last_name ?? ""}`.trim()
-                      : user.email}
-                  </strong>
-                  <span>{user.email}</span>
-                </span>
-                <Badge tone="primary">Already signed in</Badge>
-              </button>
-            </li>
-          )}
-
-          {rememberedAccounts.map((account) => (
-            <li className="os-account-item" key={account.userId}>
-              <button
-                className="os-account-btn"
-                type="button"
-                onClick={() => selectRememberedAccount(account)}
-              >
-                <span className="os-account-avatar" aria-hidden="true">
-                  {account.displayName.charAt(0).toUpperCase()}
-                </span>
-                <span className="os-account-copy">
-                  <strong>{account.displayName}</strong>
-                  <span>{account.email}</span>
-                </span>
-                <Badge>Signed out</Badge>
-              </button>
-              <button
-                className="os-account-forget"
-                type="button"
-                onClick={() => handleForgetAccount(account.userId)}
-                aria-label={`Remove ${account.email} from this device`}
-              >
-                Remove
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p
-          className="os-alert os-alert--muted"
-          style={{ marginTop: "22px", textAlign: "center" }}
-        >
-          No accounts are remembered on this device.
-        </p>
-      )}
-
-      <div
-        className="os-divider"
-        aria-hidden="true"
-        style={{ margin: "22px 0 0" }}
-      >
-        <span>or</span>
-      </div>
-
       <form
         className="os-form"
         onSubmit={handleEmailSubmit}
-        style={{ marginTop: "18px" }}
       >
         <div className="os-field">
           <label className="os-label" htmlFor="account-email">
@@ -377,7 +306,7 @@ export default function AccountChooserPage() {
         )}
       </form>
 
-      <div style={{ marginTop: "16px" }}>
+      <div style={{ marginTop: "14px" }}>
         <Button
           variant="secondary"
           fullWidth
@@ -386,6 +315,76 @@ export default function AccountChooserPage() {
           Create a new account
         </Button>
       </div>
+
+      <div
+        className="os-divider"
+        aria-hidden="true"
+        style={{ margin: "18px 0 0" }}
+      >
+        <span>or</span>
+      </div>
+
+      {(status === "authenticated" && user?.email) ||
+      rememberedAccounts.length > 0 ? (
+        <ul className="os-account-list">
+          {status === "authenticated" && user?.email && (
+            <li className="os-account-item">
+              <button
+                className="os-account-btn"
+                type="button"
+                onClick={continueWithCurrentAccount}
+              >
+                <span className="os-account-avatar" aria-hidden="true">
+                  {user.email.charAt(0).toUpperCase()}
+                </span>
+                <span className="os-account-copy">
+                  <strong>
+                    {user.user_metadata.first_name
+                      ? `${user.user_metadata.first_name} ${user.user_metadata.last_name ?? ""}`.trim()
+                      : user.email}
+                  </strong>
+                  <span>{user.email}</span>
+                </span>
+                <Badge tone="primary">Already signed in</Badge>
+              </button>
+            </li>
+          )}
+
+          {rememberedAccounts.map((account) => (
+            <li className="os-account-item" key={account.userId}>
+              <button
+                className="os-account-btn"
+                type="button"
+                onClick={() => selectRememberedAccount(account)}
+              >
+                <span className="os-account-avatar" aria-hidden="true">
+                  {account.displayName.charAt(0).toUpperCase()}
+                </span>
+                <span className="os-account-copy">
+                  <strong>{account.displayName}</strong>
+                  <span>{account.email}</span>
+                </span>
+                <Badge>Signed out</Badge>
+              </button>
+              <button
+                className="os-account-forget"
+                type="button"
+                onClick={() => handleForgetAccount(account.userId)}
+                aria-label={`Remove ${account.email} from this device`}
+              >
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p
+          className="os-alert os-alert--muted"
+          style={{ marginTop: "14px", textAlign: "center" }}
+        >
+          No accounts are remembered on this device.
+        </p>
+      )}
     </SplitLayout>
   );
 }

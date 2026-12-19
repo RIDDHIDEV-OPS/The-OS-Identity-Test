@@ -34,6 +34,7 @@
 #root:has(.os-page) {
   width: 100%;
   max-width: none;
+  min-height: 100dvh;
   border-inline: 0;
   text-align: left;
 }
@@ -42,9 +43,9 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 100svh;
+  min-height: 100dvh;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(ellipse at 86% 44%, var(--glow-vermilion), transparent 42%),
     var(--background);

@@ -7,19 +7,21 @@
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100% - 48px, var(--container-shell));
+  width: 100%;
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
+  padding-inline: clamp(20px, 4vw, 56px);
   margin-inline: auto;
 }
 
 .os-shell-header {
-  padding-block: 26px;
+  padding-block: clamp(10px, 1.8vh, 20px);
 }
 
 .os-shell-footer {
   gap: var(--space-4);
-  padding-block: 20px 24px;
+  padding-block: clamp(10px, 1.5vh, 18px);
   color: var(--muted-foreground);
   font-size: 0.72rem;
 }
@@ -41,7 +43,7 @@
 }
 
 .os-card-meta {
-  margin-top: 21px;
+  margin-top: clamp(12px, 1.6vh, 18px);
   color: var(--muted-foreground);
   font-size: 0.82rem;
   text-align: center;
@@ -50,7 +52,7 @@
 .os-loading-screen {
   position: relative;
   display: grid;
-  min-height: 100svh;
+  min-height: 100dvh;
   align-content: center;
   justify-items: center;
   gap: 18px;
@@ -71,27 +73,30 @@
 .os-split-layout {
   position: relative;
   display: grid;
-  width: min(100% - 48px, var(--container-split));
+  width: 100%;
+  max-width: 1440px;
+  box-sizing: border-box;
   flex: 1;
   align-items: center;
-  gap: var(--gap-split);
+  gap: clamp(32px, 6vw, 96px);
   grid-template-columns:
     minmax(0, 1fr)
-    minmax(var(--container-card-min), var(--container-card-max));
+    minmax(350px, 470px);
   margin: 0 auto;
-  padding-block: 52px 72px;
+  padding: clamp(8px, 1.8vh, 28px) clamp(20px, 4vw, 56px);
 }
 
 .os-split-layout--centered {
-  width: min(100% - 48px, 480px);
+  width: min(100% - 40px, 480px);
   grid-template-columns: 1fr;
+  padding-inline: 0;
 }
 
 .os-split-intro h1 {
-  margin: 20px 0 0;
+  margin: clamp(10px, 1.6vh, 18px) 0 0;
   color: var(--foreground);
   font-family: var(--font-display);
-  font-size: var(--text-display);
+  font-size: clamp(2.6rem, min(5.2vw, 7.2vh), 4.8rem);
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
@@ -105,14 +110,14 @@
 
 .os-split-description {
   max-width: var(--container-reading);
-  margin-top: var(--space-6);
+  margin-top: clamp(12px, 2vh, 22px);
   color: var(--muted-foreground);
-  font-size: var(--text-lg);
-  line-height: var(--leading-relaxed);
+  font-size: clamp(0.92rem, 1.5vh, 1.02rem);
+  line-height: 1.55;
 }
 
 .os-split-note {
-  margin-top: 30px;
+  margin-top: clamp(14px, 2.2vh, 26px);
 }
 
 .os-page-header {
@@ -145,36 +150,51 @@
   text-align: center;
 }
 
+@media (max-height: 740px) and (min-width: 801px) {
+  .os-shell-header,
+  .os-shell-footer {
+    padding-block: 8px;
+  }
+
+  .os-split-layout {
+    padding-block: 4px;
+  }
+
+  .os-card-meta {
+    margin-top: 10px;
+  }
+}
+
 @media (max-width: 800px) {
   .os-split-layout {
     width: min(100% - 40px, 520px);
     grid-template-columns: 1fr;
-    gap: var(--space-8);
-    padding-block: 38px 56px;
+    gap: var(--space-6);
+    padding: 20px 0 32px;
   }
 
   .os-split-intro h1 {
-    font-size: clamp(3rem, 10vw, 4.2rem);
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
   }
 
   .os-split-description {
-    margin-top: var(--space-4);
-    font-size: 0.98rem;
+    margin-top: var(--space-3);
+    font-size: 0.95rem;
   }
 
   .os-split-note {
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
   }
 }
 
 @media (max-width: 480px) {
   .os-shell-header,
   .os-shell-footer {
-    width: calc(100% - 36px);
+    padding-inline: 18px;
   }
 
   .os-shell-header {
-    padding-block: 18px;
+    padding-block: 14px;
   }
 
   .os-shell-header .os-eyebrow {
@@ -184,8 +204,8 @@
 
   .os-split-layout {
     width: calc(100% - 36px);
-    gap: 27px;
-    padding-block: 28px 40px;
+    gap: 20px;
+    padding: 16px 0 28px;
   }
 
   .os-shell-footer {

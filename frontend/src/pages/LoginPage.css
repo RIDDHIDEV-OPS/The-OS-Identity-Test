@@ -19,9 +19,9 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 100svh;
+  min-height: 100dvh;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: clip;
   background:
     radial-gradient(ellipse at 86% 44%, rgb(214 66 29 / 7%), transparent 42%),
     var(--background);
@@ -34,6 +34,7 @@
 #root:has(.identity-login-page) {
   width: 100%;
   max-width: none;
+  min-height: 100dvh;
   border-inline: 0;
   text-align: left;
 }
@@ -55,14 +56,16 @@
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100% - 48px, 1120px);
+  width: 100%;
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
+  padding-inline: clamp(20px, 4vw, 56px);
   margin-inline: auto;
 }
 
 .identity-login-header {
-  padding-block: 26px;
+  padding-block: clamp(10px, 1.8vh, 20px);
 }
 
 .identity-brand {
@@ -115,20 +118,22 @@
 .identity-login-layout {
   position: relative;
   display: grid;
-  width: min(100% - 48px, 1040px);
+  width: 100%;
+  max-width: 1440px;
+  box-sizing: border-box;
   flex: 1;
   align-items: center;
-  gap: clamp(40px, 8vw, 112px);
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+  gap: clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 470px);
   margin: 0 auto;
-  padding-block: 52px 72px;
+  padding: clamp(8px, 1.8vh, 28px) clamp(20px, 4vw, 56px);
 }
 
 .identity-login-intro h1 {
-  margin: 20px 0 0;
+  margin: clamp(10px, 1.6vh, 18px) 0 0;
   color: var(--foreground);
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 6vw, 5.3rem);
+  font-size: clamp(2.6rem, min(5.2vw, 7.2vh), 4.8rem);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 0.98;
@@ -141,17 +146,17 @@
 
 .identity-login-description {
   max-width: 470px;
-  margin-top: 24px;
+  margin-top: clamp(12px, 2vh, 22px);
   color: var(--muted-foreground);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: clamp(0.92rem, 1.5vh, 1.02rem);
+  line-height: 1.55;
 }
 
 .identity-login-note {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 30px;
+  margin-top: clamp(14px, 2.2vh, 26px);
   color: var(--muted-foreground);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -167,7 +172,7 @@
 }
 
 .identity-login-card {
-  padding: clamp(26px, 4vw, 40px);
+  padding: clamp(18px, 2.5vh, 30px) clamp(22px, 2.8vw, 34px);
   border: 1px solid var(--border);
   border-radius: 24px;
   background:
@@ -177,40 +182,40 @@
 }
 
 .identity-login-card-heading h2 {
-  margin: 8px 0 5px;
+  margin: 4px 0 4px;
   color: var(--foreground);
   font-family: var(--font-display);
-  font-size: 2.45rem;
+  font-size: clamp(1.75rem, 3.2vh, 2.3rem);
   font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.06;
 }
 
 .identity-login-card-heading > p:last-child {
   color: var(--muted-foreground);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
 }
 
 .identity-login-switch-notice {
-  margin-top: 20px;
-  padding: 12px 14px;
+  margin-top: 14px;
+  padding: 10px 12px;
   border: 1px solid color-mix(in oklab, var(--primary) 24%, transparent);
   border-radius: 10px;
   background: var(--accent);
   color: var(--foreground);
   font-size: 0.82rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .identity-login-form {
   display: grid;
-  gap: 19px;
-  margin-top: 28px;
+  gap: clamp(10px, 1.45vh, 15px);
+  margin-top: clamp(14px, 2vh, 22px);
 }
 
 .identity-login-field {
   display: grid;
-  gap: 8px;
+  gap: clamp(4px, 0.65vh, 7px);
 }
 
 .identity-login-field label,
@@ -224,14 +229,14 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  padding: 12px 14px;
+  padding: clamp(8px, 1.15vh, 11px) 13px;
   border: 1px solid var(--input);
   border-radius: 10px;
   outline: none;
   background: rgb(250 246 238 / 82%);
   color: var(--foreground);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
@@ -317,11 +322,11 @@
 
 .identity-login-submit {
   display: flex;
-  min-height: 48px;
+  min-height: clamp(40px, 5.2vh, 46px);
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 11px 18px;
+  padding: 9px 16px;
   border: 1px solid var(--primary);
   border-radius: 10px;
   background: var(--primary);
@@ -353,7 +358,7 @@
 }
 
 .identity-login-create {
-  margin-top: 21px;
+  margin-top: clamp(12px, 1.6vh, 18px);
   color: var(--muted-foreground);
   font-size: 0.82rem;
   text-align: center;
@@ -363,7 +368,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 22px 0 14px;
+  margin: clamp(12px, 1.8vh, 18px) 0 clamp(8px, 1.2vh, 12px);
   color: var(--muted-foreground);
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -403,7 +408,7 @@
 
 .identity-login-footer {
   gap: 16px;
-  padding-block: 20px 24px;
+  padding-block: clamp(10px, 1.5vh, 18px);
   color: var(--muted-foreground);
   font-size: 0.72rem;
 }
@@ -421,7 +426,7 @@
 .identity-login-loading {
   position: relative;
   display: grid;
-  min-height: 100svh;
+  min-height: 100dvh;
   align-content: center;
   justify-items: center;
   gap: 18px;
@@ -444,36 +449,77 @@
   outline-offset: 3px;
 }
 
+@media (max-height: 740px) and (min-width: 801px) {
+  .identity-login-header,
+  .identity-login-footer {
+    padding-block: 8px;
+  }
+
+  .identity-login-layout {
+    padding-block: 4px;
+  }
+
+  .identity-login-card {
+    padding: 16px 24px;
+  }
+
+  .identity-login-form {
+    margin-top: 12px;
+    gap: 10px;
+  }
+
+  .identity-login-field {
+    gap: 4px;
+  }
+
+  .identity-login-field input {
+    padding: 7px 12px;
+  }
+
+  .identity-login-submit {
+    min-height: 38px;
+    padding: 7px 14px;
+  }
+
+  .identity-login-create {
+    margin-top: 10px;
+  }
+
+  .identity-login-divider {
+    margin: 10px 0 8px;
+  }
+}
+
 @media (max-width: 800px) {
   .identity-login-layout {
     width: min(100% - 40px, 520px);
     grid-template-columns: 1fr;
-    gap: 32px;
-    padding-block: 38px 56px;
+    gap: 24px;
+    padding: 20px 0 32px;
   }
 
   .identity-login-intro h1 {
-    font-size: clamp(3rem, 10vw, 4.2rem);
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
   }
 
   .identity-login-description {
-    margin-top: 16px;
-    font-size: 0.98rem;
+    margin-top: 12px;
+    font-size: 0.95rem;
   }
 
   .identity-login-note {
-    margin-top: 20px;
+    margin-top: 16px;
   }
 }
 
 @media (max-width: 480px) {
   .identity-login-header,
   .identity-login-footer {
-    width: calc(100% - 36px);
+    padding-inline: 18px;
   }
 
   .identity-login-header {
-    padding-block: 18px;
+    padding-block: 14px;
   }
 
   .identity-login-header-label {
@@ -483,12 +529,12 @@
 
   .identity-login-layout {
     width: calc(100% - 36px);
-    gap: 27px;
-    padding-block: 28px 40px;
+    gap: 20px;
+    padding: 16px 0 28px;
   }
 
   .identity-login-card {
-    padding: 24px 20px;
+    padding: 20px 18px;
     border-radius: 18px;
   }
 

@@ -19,6 +19,11 @@
   transition: var(--transition-button);
 }
 
+.os-split-layout .os-btn {
+  min-height: clamp(40px, 5.2vh, 46px);
+  padding: 9px 16px;
+}
+
 .os-btn--sm {
   min-height: var(--control-height-sm);
   padding: 6px 12px;

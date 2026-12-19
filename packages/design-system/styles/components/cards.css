@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .os-card {
-  padding: var(--pad-card);
+  padding: clamp(18px, 2.5vh, 30px) clamp(22px, 2.8vw, 34px);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: linear-gradient(
@@ -16,7 +16,7 @@
 }
 
 .os-card--tall {
-  min-height: 606px;
+  min-height: 0;
 }
 
 .os-card--compact {
@@ -27,23 +27,23 @@
 
 .os-card-header {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 
 .os-card-title {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   color: var(--foreground);
   font-family: var(--font-display);
-  font-size: var(--text-3xl);
+  font-size: clamp(1.75rem, 3.2vh, 2.3rem);
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--tracking-heading);
-  line-height: var(--leading-tight);
+  line-height: 1.06;
 }
 
 .os-card-description {
   color: var(--muted-foreground);
-  font-size: var(--text-base);
-  line-height: var(--leading-normal);
+  font-size: 0.86rem;
+  line-height: 1.45;
 }
 
 .os-card-footer {
@@ -53,8 +53,10 @@
 /* Account Selection List (Account Chooser / Identity Switcher) */
 .os-account-list {
   display: grid;
-  gap: 10px;
-  margin: 22px 0 0;
+  gap: 8px;
+  max-height: min(240px, 30vh);
+  overflow-y: auto;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -151,13 +153,27 @@
   color: var(--destructive);
 }
 
+@media (max-height: 740px) and (min-width: 801px) {
+  .os-split-layout .os-card {
+    padding: 16px 24px;
+  }
+
+  .os-split-layout .os-card-header {
+    gap: 2px;
+  }
+
+  .os-split-layout .os-card-title {
+    font-size: 1.7rem;
+  }
+}
+
 @media (max-width: 480px) {
   .os-card {
-    padding: 24px 20px;
+    padding: 20px 18px;
     border-radius: var(--radius-2xl);
   }
 
   .os-card--tall {
-    min-height: 542px;
+    min-height: 0;
   }
 }
