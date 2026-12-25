@@ -3,13 +3,35 @@ import type { AccountSectionId } from "./accountTypes";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-export function HomeNavIcon(props: IconProps) {
+export function ChevronDownIcon(props: IconProps) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" {...props}>
       <path
-        d="M3.5 9.2 10 3.8l6.5 5.4V16a1 1 0 0 1-1 1h-3.6v-4.4H8.1V17H4.5a1 1 0 0 1-1-1V9.2Z"
+        d="m5.5 7.75 4.5 4.5 4.5-4.5"
         stroke="currentColor"
+        strokeLinecap="round"
         strokeLinejoin="round"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
+
+export function SidebarToggleIcon(props: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" {...props}>
+      <rect
+        x="3"
+        y="4"
+        width="14"
+        height="12"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M7.5 4v12"
+        stroke="currentColor"
         strokeWidth="1.5"
       />
     </svg>
@@ -139,15 +161,86 @@ export function PrivacyNavIcon(props: IconProps) {
 export function AppsGridIcon(props: IconProps) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" {...props}>
-      <circle cx="4.5" cy="4.5" r="1.5" />
-      <circle cx="10" cy="4.5" r="1.5" />
-      <circle cx="15.5" cy="4.5" r="1.5" />
-      <circle cx="4.5" cy="10" r="1.5" />
-      <circle cx="10" cy="10" r="1.5" />
-      <circle cx="15.5" cy="10" r="1.5" />
-      <circle cx="4.5" cy="15.5" r="1.5" />
-      <circle cx="10" cy="15.5" r="1.5" />
-      <circle cx="15.5" cy="15.5" r="1.5" />
+      <circle cx="7.2" cy="4.6" r="1.35" />
+      <circle cx="12.8" cy="4.6" r="1.35" />
+      <circle cx="7.2" cy="10" r="1.35" />
+      <circle cx="12.8" cy="10" r="1.35" />
+      <circle cx="7.2" cy="15.4" r="1.35" />
+      <circle cx="12.8" cy="15.4" r="1.35" />
+    </svg>
+  );
+}
+
+export function ContactsNavIcon(props: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" {...props}>
+      <circle
+        cx="7.8"
+        cy="7.3"
+        r="2.6"
+        stroke="currentColor"
+        strokeWidth="1.45"
+      />
+      <path
+        d="M3.2 15.8c.55-2.55 2.25-3.95 4.6-3.95s4.05 1.4 4.6 3.95"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.45"
+      />
+      <path
+        d="M13.3 5a2.3 2.3 0 0 1 0 4.5M14.6 12.1c1.45.45 2.45 1.55 2.9 3.7"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.45"
+      />
+    </svg>
+  );
+}
+
+export function InboxNavIcon(props: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" {...props}>
+      <path
+        d="M4.4 5h11.2l1.8 6v4.1a1.5 1.5 0 0 1-1.5 1.5H4.1a1.5 1.5 0 0 1-1.5-1.5V11L4.4 5Z"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth="1.45"
+      />
+      <path
+        d="M2.6 11h4.6l1.15 2h3.3l1.15-2h4.6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.45"
+      />
+    </svg>
+  );
+}
+
+export function CalendarNavIcon(props: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" {...props}>
+      <rect
+        x="3.3"
+        y="4.4"
+        width="13.4"
+        height="12.2"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.45"
+      />
+      <path
+        d="M6.8 2.8v2.9M13.2 2.8v2.9M3.3 8.3h13.4"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.45"
+      />
+      <circle cx="6.8" cy="11.2" r="0.85" fill="currentColor" />
+      <circle cx="10" cy="11.2" r="0.85" fill="currentColor" />
+      <circle cx="13.2" cy="11.2" r="0.85" fill="currentColor" />
+      <circle cx="6.8" cy="13.9" r="0.85" fill="currentColor" />
+      <circle cx="10" cy="13.9" r="0.85" fill="currentColor" />
+      <circle cx="13.2" cy="13.9" r="0.85" fill="currentColor" />
     </svg>
   );
 }
@@ -191,8 +284,6 @@ export function SectionIcon({
   ...props
 }: IconProps & { section: AccountSectionId }) {
   switch (section) {
-    case "home":
-      return <HomeNavIcon {...props} />;
     case "personal":
       return <PersonalNavIcon {...props} />;
     case "security":
@@ -205,5 +296,13 @@ export function SectionIcon({
       return <SessionsNavIcon {...props} />;
     case "privacy":
       return <PrivacyNavIcon {...props} />;
+    case "contacts":
+      return <ContactsNavIcon {...props} />;
+    case "inbox":
+      return <InboxNavIcon {...props} />;
+    case "calendar":
+      return <CalendarNavIcon {...props} />;
+    case "chats":
+      return <AppsGridIcon {...props} />;
   }
 }

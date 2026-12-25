@@ -97,8 +97,7 @@ export function PersonalInfoSection({
     }
   }
 
-  async function handleUpdateEmail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function submitEmailUpdate() {
     if (savingEmail) return;
 
     const trimmed = newEmail.trim();
@@ -206,73 +205,63 @@ export function PersonalInfoSection({
   return (
     <div className="os-account-section-stack">
       <div className="os-account-section-head">
-        <div>
-          <p className="os-eyebrow">PERSONAL INFO</p>
-          <h1 className="os-account-section-title">Basic identity details</h1>
-          <p className="os-account-section-subtitle">
-            Manage the name, contact email, and regional formatting shown across
-            your connected ecosystem.
-          </p>
-        </div>
+        <h1 className="os-account-section-title">Personal info</h1>
       </div>
 
-      <div className="os-account-cards-grid">
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <h2 className="os-account-panel-title">Profile &amp; photo</h2>
-            <p className="os-card-description">
-              Shared with authorized apps when you approve identity access.
-            </p>
-          </div>
-
-          <div className="os-account-photo-row">
-            <div className="os-account-photo-preview" aria-hidden="true">
-              {displayedAvatarUrl ? (
-                <img src={displayedAvatarUrl} alt="" />
-              ) : (
-                <span>{displayInitial}</span>
-              )}
-            </div>
-
-            <div className="os-account-photo-controls">
-              <div className="os-account-panel-actions">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp,image/gif"
-                  className="os-sr-only"
-                  aria-label="Upload profile photo"
-                  onChange={(event) => void handleAvatarChange(event)}
-                  disabled={savingAvatar}
-                />
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={savingAvatar}
-                >
-                  {savingAvatar
-                    ? "Uploading..."
-                    : displayedAvatarUrl
-                      ? "Change photo"
-                      : "Upload photo"}
-                </Button>
-                {displayedAvatarUrl && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => void handleRemoveAvatar()}
-                    disabled={savingAvatar}
-                  >
-                    Remove
-                  </Button>
+      <form className="os-settings-card" onSubmit={handleSaveProfile}>
+        <div className="os-settings-row">
+          <div className="os-settings-row--split os-settings-row--wrap">
+            <div className="os-account-photo-lead">
+              <div className="os-account-photo-preview" aria-hidden="true">
+                {displayedAvatarUrl ? (
+                  <img src={displayedAvatarUrl} alt="" />
+                ) : (
+                  <span>{displayInitial}</span>
                 )}
               </div>
-              <p className="os-field-hint">
-                PNG, JPG, WebP, or GIF. Cropped to a square automatically.
-              </p>
+
+              <div className="os-settings-row-copy">
+                <p className="os-settings-row-title">Profile photo</p>
+                <p className="os-settings-row-desc">
+                  PNG, JPG, WebP, or GIF. Cropped to a square automatically.
+                </p>
+              </div>
+            </div>
+
+            <div className="os-settings-row-control">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                className="os-sr-only"
+                aria-label="Upload profile photo"
+                onChange={(event) => void handleAvatarChange(event)}
+                disabled={savingAvatar}
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={savingAvatar}
+              >
+                {savingAvatar
+                  ? "Uploading..."
+                  : displayedAvatarUrl
+                    ? "Change photo"
+                    : "Upload photo"}
+              </Button>
+              {displayedAvatarUrl && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => void handleRemoveAvatar()}
+                  disabled={savingAvatar}
+                >
+                  Remove
+                </Button>
+              )}
             </div>
           </div>
 
@@ -280,7 +269,7 @@ export function PersonalInfoSection({
             <p
               className="os-alert os-alert--error"
               role="alert"
-              style={{ marginTop: "10px" }}
+              style={{ marginTop: "12px" }}
             >
               {avatarError}
             </p>
@@ -290,146 +279,92 @@ export function PersonalInfoSection({
             <p
               className="os-alert os-alert--info"
               role="status"
-              style={{ marginTop: "10px" }}
+              style={{ marginTop: "12px" }}
             >
               {avatarSuccess}
             </p>
           )}
+        </div>
 
-          <form className="os-form" onSubmit={handleSaveProfile}>
-            <div className="os-field-row">
-              <Input
-                id="account-first-name"
-                label="First name *"
-                value={firstName}
-                onChange={(event) => setFirstName(event.target.value)}
-                disabled={savingProfile}
-                required
-                placeholder="Ada"
-              />
-              <Input
-                id="account-last-name"
-                label="Last name"
-                value={lastName}
-                onChange={(event) => setLastName(event.target.value)}
-                disabled={savingProfile}
-                placeholder="Lovelace"
-              />
-            </div>
-
-            {profileError && (
-              <p className="os-alert os-alert--error" role="alert">
-                {profileError}
-              </p>
-            )}
-
-            {profileSuccess && (
-              <p className="os-alert os-alert--info" role="status">
-                {profileSuccess}
-              </p>
-            )}
-
-            <div className="os-account-panel-actions">
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                disabled={savingProfile}
-              >
-                {savingProfile ? "Saving..." : "Save profile"}
-              </Button>
-            </div>
-          </form>
-        </article>
-
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <h2 className="os-account-panel-title">Contact &amp; identifiers</h2>
-            <p className="os-card-description">
-              Primary email, verification status, and central UUID.
-            </p>
+        <div className="os-settings-row os-settings-row--field">
+          <div className="os-settings-grid-2">
+            <Input
+              id="account-first-name"
+              label="First name *"
+              value={firstName}
+              onChange={(event) => setFirstName(event.target.value)}
+              disabled={savingProfile}
+              required
+              placeholder="Ada"
+            />
+            <Input
+              id="account-last-name"
+              label="Last name"
+              value={lastName}
+              onChange={(event) => setLastName(event.target.value)}
+              disabled={savingProfile}
+              placeholder="Lovelace"
+            />
           </div>
+        </div>
 
-          <dl className="os-account-dl">
-            <div>
-              <dt>Primary email</dt>
-              <dd className="os-account-dd-inline">
-                <span>{user.email || "Unavailable"}</span>
+        <div className="os-settings-row">
+          <div className="os-settings-row--split os-settings-row--wrap">
+            <div className="os-settings-row-copy">
+              <p className="os-settings-row-title">
+                Primary email{" "}
                 <Badge tone={user.email_confirmed_at ? "success" : "warning"}>
                   {user.email_confirmed_at ? "Verified" : "Unverified"}
                 </Badge>
-              </dd>
+              </p>
+              <p className="os-settings-row-desc">
+                {user.email || "Unavailable"}
+              </p>
             </div>
-            <div>
-              <dt>Identity ID</dt>
-              <dd className="os-account-dd-inline">
-                <code className="os-account-code">{user.id}</code>
-                <button
+
+            {!editingEmail && (
+              <div className="os-settings-row-control">
+                <Button
                   type="button"
-                  className="os-btn os-btn--secondary os-btn--sm"
-                  onClick={() => void handleCopyId()}
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setEditingEmail(true);
+                    setEmailError("");
+                    setEmailSuccess("");
+                  }}
                 >
-                  {copiedId ? (
-                    <>
-                      <CheckIcon width={14} height={14} />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <CopyIcon width={14} height={14} />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </dd>
-            </div>
-            <div>
-              <dt>Account created</dt>
-              <dd>{formatAccountDate(user.created_at, timeMode)}</dd>
-            </div>
-            <div>
-              <dt>Last sign-in</dt>
-              <dd>{formatAccountDate(user.last_sign_in_at, timeMode)}</dd>
-            </div>
-          </dl>
+                  Change email
+                </Button>
+              </div>
+            )}
+          </div>
 
           {emailSuccess && (
             <p
               className="os-alert os-alert--info"
               role="status"
-              style={{ marginTop: "14px" }}
+              style={{ marginTop: "12px" }}
             >
               {emailSuccess}
             </p>
           )}
 
-          {!editingEmail ? (
-            <div className="os-account-panel-actions" style={{ marginTop: "16px" }}>
-              <Button
-                variant="secondary"
-                size="md"
-                onClick={() => {
-                  setEditingEmail(true);
-                  setEmailError("");
-                  setEmailSuccess("");
-                }}
-              >
-                Change email address
-              </Button>
-            </div>
-          ) : (
-            <form
-              className="os-form"
-              onSubmit={handleUpdateEmail}
-              style={{ marginTop: "16px" }}
-            >
+          {editingEmail && (
+            <div className="os-settings-inline-edit">
               <Input
                 id="account-new-email"
                 label="New email address"
                 type="email"
                 value={newEmail}
                 onChange={(event) => setNewEmail(event.target.value)}
-                required
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    void submitEmailUpdate();
+                  }
+                }}
                 disabled={savingEmail}
                 hint="A confirmation link will be sent before the change takes effect."
               />
@@ -442,58 +377,113 @@ export function PersonalInfoSection({
 
               <div className="os-account-panel-actions">
                 <Button
-                  type="submit"
+                  type="button"
                   variant="primary"
-                  size="md"
+                  size="sm"
+                  onClick={() => void submitEmailUpdate()}
                   disabled={savingEmail}
                 >
                   {savingEmail ? "Sending..." : "Send confirmation"}
                 </Button>
                 <Button
+                  type="button"
                   variant="ghost"
-                  size="md"
+                  size="sm"
                   onClick={() => setEditingEmail(false)}
                   disabled={savingEmail}
                 >
                   Cancel
                 </Button>
               </div>
-            </form>
+            </div>
           )}
-        </article>
-      </div>
+        </div>
 
-      <article className="os-card os-account-panel">
-        <div className="os-account-row-between">
-          <div>
-            <h2 className="os-account-panel-title">Time &amp; regional display</h2>
-            <p className="os-card-description">
-              Choose how account and session timestamps are displayed on this
-              device.
+        <div className="os-settings-row os-settings-row--split os-settings-row--wrap">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Identity ID</p>
+            <p className="os-settings-row-desc">
+              <code className="os-account-code">{user.id}</code>
             </p>
           </div>
-          <div className="os-account-segmented" role="group" aria-label="Timezone display">
-            <button
+          <div className="os-settings-row-control">
+            <Button
               type="button"
-              className={`os-account-seg-btn${
-                timeMode === "local" ? " is-active" : ""
-              }`}
-              onClick={() => onChangeTimeMode("local")}
+              variant="secondary"
+              size="sm"
+              onClick={() => void handleCopyId()}
             >
-              Local time
-            </button>
-            <button
-              type="button"
-              className={`os-account-seg-btn${
-                timeMode === "utc" ? " is-active" : ""
-              }`}
-              onClick={() => onChangeTimeMode("utc")}
-            >
-              UTC
-            </button>
+              {copiedId ? (
+                <>
+                  <CheckIcon width={14} height={14} />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <CopyIcon width={14} height={14} />
+                  Copy
+                </>
+              )}
+            </Button>
           </div>
         </div>
-      </article>
+
+        <div className="os-settings-row os-settings-row--split os-settings-row--wrap">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Account activity</p>
+            <p className="os-settings-row-desc">
+              Created {formatAccountDate(user.created_at, timeMode)} &middot;
+              Last sign-in {formatAccountDate(user.last_sign_in_at, timeMode)}
+            </p>
+          </div>
+        </div>
+
+        <div className="os-settings-row os-settings-row--split">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Use UTC timestamps</p>
+            <p className="os-settings-row-desc">
+              Display account and session timestamps in UTC instead of local
+              browser time
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={timeMode === "utc"}
+            aria-label="Use UTC timestamps"
+            className={`os-toggle${timeMode === "utc" ? " is-checked" : ""}`}
+            onClick={() =>
+              onChangeTimeMode(timeMode === "utc" ? "local" : "utc")
+            }
+          >
+            <span className="os-toggle-thumb" />
+          </button>
+        </div>
+
+        <div className="os-settings-footer os-settings-footer--between">
+          <div className="os-settings-status">
+            {profileError && (
+              <p className="os-alert os-alert--error" role="alert">
+                {profileError}
+              </p>
+            )}
+            {profileSuccess && (
+              <p className="os-alert os-alert--info" role="status">
+                {profileSuccess}
+              </p>
+            )}
+          </div>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="md"
+            disabled={savingProfile}
+          >
+            {savingProfile ? "Saving..." : "Save changes"}
+          </Button>
+        </div>
+      </form>
     </div>
   );
 }

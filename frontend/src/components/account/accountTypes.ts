@@ -1,11 +1,25 @@
 export type AccountSectionId =
-  | "home"
   | "personal"
   | "security"
   | "password"
   | "apps"
   | "sessions"
-  | "privacy";
+  | "privacy"
+  | "contacts"
+  | "inbox"
+  | "calendar"
+  | "chats";
+
+export type InteractSectionId = "contacts" | "inbox" | "calendar";
+
+export function isFullWorkspaceSection(section: AccountSectionId): boolean {
+  return (
+    section === "contacts" ||
+    section === "inbox" ||
+    section === "calendar" ||
+    section === "chats"
+  );
+}
 
 export type TimeDisplayMode = "local" | "utc";
 
@@ -17,19 +31,36 @@ export interface AccountNavEntry {
   tone: "vermilion" | "sage" | "cobalt" | "amber" | "plum" | "teal";
 }
 
-export const ACCOUNT_NAV_ITEMS: readonly AccountNavEntry[] = [
+export const INTERACT_NAV_ITEMS: readonly AccountNavEntry[] = [
   {
-    id: "home",
-    label: "Home",
-    description: "Account overview, quick search, and shortcuts",
-    keywords: ["home", "overview", "profile", "account", "search"],
+    id: "contacts",
+    label: "Contacts",
+    description: "People, teammates, and directory connections across The OS",
+    keywords: ["contacts", "people", "directory", "interact", "teammates"],
+    tone: "cobalt",
+  },
+  {
+    id: "inbox",
+    label: "Inbox",
+    description: "Messages, invitations, and account notifications",
+    keywords: ["inbox", "messages", "notifications", "interact", "mail"],
     tone: "vermilion",
   },
   {
+    id: "calendar",
+    label: "Calendar",
+    description: "Upcoming events, schedules, and reminders",
+    keywords: ["calendar", "schedule", "events", "meetings", "interact"],
+    tone: "sage",
+  },
+];
+
+export const ACCOUNT_NAV_ITEMS: readonly AccountNavEntry[] = [
+  {
     id: "personal",
     label: "Personal info",
-    description: "Edit your name, email address, and identity ID",
-    keywords: ["name", "email", "personal", "identity", "id", "timezone", "created"],
+    description: "Edit your photo, name, email address, and identity ID",
+    keywords: ["name", "email", "personal", "identity", "id", "timezone", "created", "photo", "avatar"],
     tone: "sage",
   },
   {

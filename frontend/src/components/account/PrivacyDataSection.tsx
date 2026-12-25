@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { User } from "@supabase/supabase-js";
-import { Badge, Button, Checkbox } from "@os/design-system";
+import { Badge, Button } from "@os/design-system";
 import {
   consentPolicies,
   createDefaultConsentPreferences,
@@ -80,90 +80,91 @@ export function PrivacyDataSection({
   return (
     <div className="os-account-section-stack">
       <div className="os-account-section-head">
-        <div>
-          <p className="os-eyebrow">DATA &amp; PRIVACY</p>
-          <h1 className="os-account-section-title">Privacy &amp; consent controls</h1>
-          <p className="os-account-section-subtitle">
-            Review required legal agreements and toggle optional ecosystem
-            consent preferences.
-          </p>
-        </div>
+        <h1 className="os-account-section-title">Data &amp; privacy</h1>
+        <Link className="os-link" to="/consent?mode=manage">
+          Full policy reader
+        </Link>
       </div>
 
-      <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <div className="os-account-row-between">
-              <h2 className="os-account-panel-title">Consent preferences</h2>
-              <Link className="os-link" to="/consent?mode=manage">
-                Full policy reader
-              </Link>
-            </div>
-            <p className="os-card-description">
-              {acceptedAt
-                ? `Last confirmed on ${formatAccountDate(acceptedAt, timeMode)}`
-                : "Manage your active ecosystem consent settings."}
-            </p>
+      <section className="os-settings-card" aria-label="Consent preferences">
+        {loading ? (
+          <div className="os-settings-row">
+            <p className="os-settings-row-desc">Loading consent record...</p>
           </div>
+        ) : (
+          consentPolicies.map((policy) => {
+            const isChecked =
+              policy.required || preferences[policy.id] === true;
 
-          {loading ? (
-            <p className="os-field-hint" style={{ marginTop: "14px" }}>
-              Loading consent record...
-            </p>
-          ) : (
-            <div className="os-account-consent-list" style={{ marginTop: "14px" }}>
-              {consentPolicies.map((policy) => (
-                <div key={policy.id} className="os-account-consent-row">
-                  <Checkbox
-                    label={policy.title}
-                    checked={policy.required || preferences[policy.id] === true}
-                    disabled={policy.required || saving}
-                    onChange={(event) => {
-                      if (policy.required) return;
-                      setPreferences((prev) => ({
-                        ...prev,
-                        [policy.id]: event.target.checked,
-                      }));
-                    }}
-                  />
+            return (
+              <div
+                key={policy.id}
+                className="os-settings-row os-settings-row--split"
+              >
+                <div className="os-settings-row-copy">
+                  <p className="os-settings-row-title">{policy.title}</p>
+                  <p className="os-settings-row-desc">
+                    {policy.required
+                      ? "Required legal agreement"
+                      : "Optional ecosystem preference"}
+                  </p>
+                </div>
+
+                <div className="os-settings-row-control">
                   <Badge tone={policy.required ? "primary" : "neutral"}>
                     {policy.required ? "Required" : "Optional"}
                   </Badge>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={isChecked}
+                    aria-label={policy.title}
+                    disabled={policy.required || saving}
+                    className={`os-toggle${isChecked ? " is-checked" : ""}`}
+                    onClick={() => {
+                      if (policy.required) return;
+                      setPreferences((prev) => ({
+                        ...prev,
+                        [policy.id]: !isChecked,
+                      }));
+                    }}
+                  >
+                    <span className="os-toggle-thumb" />
+                  </button>
                 </div>
-              ))}
-            </div>
-          )}
+              </div>
+            );
+          })
+        )}
 
-          {error && (
-            <p
-              className="os-alert os-alert--error"
-              role="alert"
-              style={{ marginTop: "14px" }}
-            >
-              {error}
-            </p>
-          )}
-
-          {savedNotice && (
-            <p
-              className="os-alert os-alert--info"
-              role="status"
-              style={{ marginTop: "14px" }}
-            >
-              {savedNotice}
-            </p>
-          )}
-
-          <div className="os-account-panel-actions" style={{ marginTop: "16px" }}>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() => void handleSavePreferences()}
-              disabled={loading || saving}
-            >
-              {saving ? "Saving..." : "Save preferences"}
-            </Button>
+        <div className="os-settings-footer os-settings-footer--between">
+          <div className="os-settings-status">
+            {error ? (
+              <p className="os-alert os-alert--error" role="alert">
+                {error}
+              </p>
+            ) : savedNotice ? (
+              <p className="os-alert os-alert--info" role="status">
+                {savedNotice}
+              </p>
+            ) : acceptedAt ? (
+              <span className="os-settings-status--muted">
+                Last confirmed on {formatAccountDate(acceptedAt, timeMode)}
+              </span>
+            ) : null}
           </div>
-        </article>
+
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            onClick={() => void handleSavePreferences()}
+            disabled={loading || saving}
+          >
+            {saving ? "Saving..." : "Save preferences"}
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

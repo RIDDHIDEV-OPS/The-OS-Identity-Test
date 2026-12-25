@@ -189,96 +189,87 @@ export function SecuritySection({
   return (
     <div className="os-account-section-stack">
       <div className="os-account-section-head">
-        <div>
-          <p className="os-eyebrow">SECURITY &amp; SIGN-IN</p>
-          <h1 className="os-account-section-title">How you sign in</h1>
-          <p className="os-account-section-subtitle">
-            Monitor authentication assurance, enroll an authenticator app, and
-            review active sign-in providers.
-          </p>
-        </div>
+        <h1 className="os-account-section-title">Security &amp; sign-in</h1>
       </div>
 
-      <div className="os-account-cards-grid">
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <h2 className="os-account-panel-title">Assurance &amp; sign-in methods</h2>
-            <p className="os-card-description">
-              Current session protection and linked authentication providers.
+      <section className="os-settings-card" aria-label="Security and sign-in">
+        <div className="os-settings-row os-settings-row--split">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Authentication status</p>
+            <p className="os-settings-row-desc">
+              Session verification state for your central identity
             </p>
           </div>
-
-          <dl className="os-account-dl">
-            <div>
-              <dt>Authentication status</dt>
-              <dd>
-                <Badge tone="success">Authenticated</Badge>
-              </dd>
-            </div>
-            <div>
-              <dt>Current assurance level</dt>
-              <dd>
-                <code>{currentLevel || "Unavailable"}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>Next assurance level</dt>
-              <dd>
-                <code>{nextLevel || "Unavailable"}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>MFA verification</dt>
-              <dd>
-                <Badge tone={mfaVerified ? "success" : "neutral"}>
-                  {mfaVerified ? "Verified (AAL2)" : "Standard (AAL1)"}
-                </Badge>
-              </dd>
-            </div>
-            <div>
-              <dt>Linked providers</dt>
-              <dd className="os-account-dd-inline">
-                {providers.map((provider) => (
-                  <Badge key={provider} tone="primary">
-                    {provider}
-                  </Badge>
-                ))}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="os-account-panel-actions" style={{ marginTop: "16px" }}>
-            <Button
-              variant="secondary"
-              size="md"
-              onClick={() => onNavigate("password")}
-            >
-              Manage password
-            </Button>
+          <div className="os-settings-row-control">
+            <Badge tone="success">Authenticated</Badge>
           </div>
-        </article>
+        </div>
 
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <div className="os-account-row-between">
-              <h2 className="os-account-panel-title">
+        <div className="os-settings-row os-settings-row--split">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Assurance level</p>
+            <p className="os-settings-row-desc">
+              Current: {currentLevel || "Unavailable"} &middot; Next:{" "}
+              {nextLevel || "Unavailable"}
+            </p>
+          </div>
+          <div className="os-settings-row-control">
+            <Badge tone={mfaVerified ? "success" : "neutral"}>
+              {mfaVerified ? "Verified (AAL2)" : "Standard (AAL1)"}
+            </Badge>
+          </div>
+        </div>
+
+        <div className="os-settings-row os-settings-row--split">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Linked providers</p>
+            <p className="os-settings-row-desc">
+              Sign-in methods connected to this identity
+            </p>
+          </div>
+          <div className="os-settings-row-control">
+            {providers.map((provider) => (
+              <Badge key={provider} tone="primary">
+                {provider}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div className="os-settings-row">
+          <div className="os-settings-row--split os-settings-row--wrap">
+            <div className="os-settings-row-copy">
+              <p className="os-settings-row-title">
                 2-Step Verification (TOTP)
-              </h2>
+              </p>
+              <p className="os-settings-row-desc">
+                Protect your identity with an authenticator app such as Google
+                Authenticator, 1Password, or Authy
+              </p>
+            </div>
+            <div className="os-settings-row-control">
               <Badge tone={mfaEnrolled ? "success" : "warning"}>
                 {mfaEnrolled ? "Enrolled" : "Not enrolled"}
               </Badge>
+              {!loadingFactors && !draft && verifiedFactors.length === 0 && (
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  onClick={() => void handleStartEnroll()}
+                  disabled={enrolling}
+                >
+                  {enrolling ? "Preparing..." : "Set up authenticator"}
+                </Button>
+              )}
             </div>
-            <p className="os-card-description">
-              Protect your central identity with an authenticator app such as
-              Google Authenticator, 1Password, or Authy.
-            </p>
           </div>
 
           {mfaError && (
             <p
               className="os-alert os-alert--error"
               role="alert"
-              style={{ marginTop: "14px" }}
+              style={{ marginTop: "12px" }}
             >
               {mfaError}
             </p>
@@ -288,21 +279,20 @@ export function SecuritySection({
             <p
               className="os-alert os-alert--info"
               role="status"
-              style={{ marginTop: "14px" }}
+              style={{ marginTop: "12px" }}
             >
               {mfaSuccess}
             </p>
           )}
 
           {loadingFactors ? (
-            <p className="os-field-hint" style={{ marginTop: "14px" }}>
+            <p className="os-settings-row-desc" style={{ marginTop: "10px" }}>
               Checking enrolled authenticators...
             </p>
           ) : draft ? (
             <form
-              className="os-form"
+              className="os-settings-inline-edit"
               onSubmit={handleVerifyEnroll}
-              style={{ marginTop: "16px" }}
             >
               <div className="os-account-qr-box">
                 <img
@@ -311,7 +301,9 @@ export function SecuritySection({
                   className="os-account-qr-img"
                 />
                 <div className="os-account-qr-meta">
-                  <p className="os-label">Scan QR or enter secret key</p>
+                  <p className="os-settings-row-label">
+                    Scan QR or enter secret key
+                  </p>
                   <code className="os-account-code">{draft.secret}</code>
                 </div>
               </div>
@@ -338,6 +330,7 @@ export function SecuritySection({
                   {verifying ? "Verifying..." : "Verify & enable 2FA"}
                 </Button>
                 <Button
+                  type="button"
                   variant="ghost"
                   size="md"
                   onClick={() => setDraft(null)}
@@ -348,17 +341,23 @@ export function SecuritySection({
               </div>
             </form>
           ) : verifiedFactors.length > 0 ? (
-            <div className="os-account-factor-list" style={{ marginTop: "16px" }}>
+            <div
+              className="os-account-factor-list"
+              style={{ marginTop: "14px" }}
+            >
               {verifiedFactors.map((factor) => (
                 <div key={factor.id} className="os-account-factor-item">
                   <div>
-                    <strong>{factor.friendly_name || "Authenticator app"}</strong>
-                    <span className="os-field-hint">
+                    <strong>
+                      {factor.friendly_name || "Authenticator app"}
+                    </strong>
+                    <span className="os-settings-row-desc">
                       TOTP &middot; Active
                     </span>
                   </div>
                   <Button
-                    variant="outline"
+                    type="button"
+                    variant="secondary"
                     size="sm"
                     onClick={() => void handleUnenroll(factor.id)}
                     disabled={removingId === factor.id}
@@ -368,20 +367,20 @@ export function SecuritySection({
                 </div>
               ))}
             </div>
-          ) : (
-            <div className="os-account-panel-actions" style={{ marginTop: "16px" }}>
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => void handleStartEnroll()}
-                disabled={enrolling}
-              >
-                {enrolling ? "Preparing QR..." : "Set up authenticator app"}
-              </Button>
-            </div>
-          )}
-        </article>
-      </div>
+          ) : null}
+        </div>
+
+        <div className="os-settings-footer">
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            onClick={() => onNavigate("password")}
+          >
+            Manage password
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }

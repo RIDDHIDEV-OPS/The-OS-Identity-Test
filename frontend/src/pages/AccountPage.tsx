@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { getConnectedApps, getSafeAppUrl } from "../services/connectedApps.service";
+import { getConnectedApps } from "../services/connectedApps.service";
 import type { ConnectedApp } from "../services/connectedApps.service";
 import {
   getSafeAvatarUrl,
@@ -9,7 +9,8 @@ import {
 } from "../services/rememberedAccounts.service";
 import {
   ACCOUNT_NAV_ITEMS,
-  getConnectedAppDisplayName,
+  INTERACT_NAV_ITEMS,
+  isFullWorkspaceSection,
 } from "../components/account/accountTypes";
 import type {
   AccountSectionId,
@@ -17,20 +18,28 @@ import type {
 } from "../components/account/accountTypes";
 import {
   AppsGridIcon,
+  ChevronDownIcon,
   SectionIcon,
+  SidebarToggleIcon,
 } from "../components/account/AccountIcons";
-import { AccountHomeSection } from "../components/account/AccountHomeSection";
+import { AccountSearchBar } from "../components/account/AccountSearchBar";
 import { PersonalInfoSection } from "../components/account/PersonalInfoSection";
 import { SecuritySection } from "../components/account/SecuritySection";
 import { PasswordSection } from "../components/account/PasswordSection";
 import { ConnectedAppsSection } from "../components/account/ConnectedAppsSection";
 import { SessionsSection } from "../components/account/SessionsSection";
 import { PrivacyDataSection } from "../components/account/PrivacyDataSection";
+import { ContactsSection } from "../components/account/ContactsSection";
+import { InboxSection } from "../components/account/InboxSection";
+import { CalendarSection } from "../components/account/CalendarSection";
+import { ChatsSection } from "../components/account/ChatsSection";
 import "./AccountPage.css";
 
-const VALID_SECTIONS = new Set<AccountSectionId>(
-  ACCOUNT_NAV_ITEMS.map((item) => item.id)
-);
+const VALID_SECTIONS = new Set<AccountSectionId>([
+  ...ACCOUNT_NAV_ITEMS.map((item) => item.id),
+  ...INTERACT_NAV_ITEMS.map((item) => item.id),
+  "chats",
+]);
 
 const TIME_STORAGE_KEY = "the-os-identity-time-mode";
 
@@ -49,7 +58,11 @@ export default function AccountPage() {
 
   const rawSection = searchParams.get("section") as AccountSectionId | null;
   const activeSection: AccountSectionId =
-    rawSection && VALID_SECTIONS.has(rawSection) ? rawSection : "home";
+    rawSection && VALID_SECTIONS.has(rawSection) ? rawSection : "personal";
+
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [personalGroupOpen, setPersonalGroupOpen] = useState(true);
+  const [workspaceGroupOpen, setWorkspaceGroupOpen] = useState(false);
 
   const [timeMode, setTimeMode] = useState<TimeDisplayMode>(() => {
     try {
@@ -68,7 +81,7 @@ export default function AccountPage() {
     error: string;
   } | null>(null);
 
-  const [openMenu, setOpenMenu] = useState<"apps" | "profile" | null>(null);
+  const [openMenu, setOpenMenu] = useState<"profile" | null>(null);
   const [loggingOut, setLoggingOut] = useState(false);
   const headerMenusRef = useRef<HTMLDivElement | null>(null);
 
@@ -153,14 +166,19 @@ export default function AccountPage() {
   const navigateSection = useCallback(
     (section: AccountSectionId) => {
       setOpenMenu(null);
-      if (section === "home") {
+      if (!isFullWorkspaceSection(section)) {
+        setPersonalGroupOpen(true);
+      }
+      if (section === "personal") {
         setSearchParams({}, { replace: false });
       } else {
         setSearchParams({ section }, { replace: false });
       }
     },
-    [setSearchParams]
+    [setOpenMenu, setPersonalGroupOpen, setSearchParams]
   );
+
+  const isWorkspaceView = isFullWorkspaceSection(activeSection);
 
   function handleChangeTimeMode(mode: TimeDisplayMode) {
     setTimeMode(mode);
@@ -212,10 +230,6 @@ export default function AccountPage() {
   const avatarUrl =
     getSafeAvatarUrl(user.user_metadata.avatar_url) ??
     getSafeAvatarUrl(user.user_metadata.picture);
-  const mfaEnrolled = nextLevel === "aal2";
-  const assuranceBadge = mfaEnrolled
-    ? "2FA Enabled"
-    : (currentLevel ?? "aal1").toUpperCase();
 
   const activeAppsCount = (connectedApps ?? []).filter(
     (app) => !app.revoked_at
@@ -227,6 +241,34 @@ export default function AccountPage() {
 
       <header className="os-account-topbar">
         <div className="os-account-topbar-left">
+          <button
+            type="button"
+            className="os-account-icon-btn os-account-sidebar-toggle"
+            aria-label={
+              isWorkspaceView
+                ? "Return to account settings"
+                : sidebarCollapsed
+                  ? "Expand sidebar"
+                  : "Collapse sidebar"
+            }
+            aria-expanded={isWorkspaceView ? false : !sidebarCollapsed}
+            onClick={() => {
+              if (isWorkspaceView) {
+                navigateSection("personal");
+              } else {
+                setSidebarCollapsed((prev) => !prev);
+              }
+            }}
+            title={
+              isWorkspaceView
+                ? "Return to account settings"
+                : sidebarCollapsed
+                  ? "Expand sidebar"
+                  : "Collapse sidebar"
+            }
+          >
+            <SidebarToggleIcon width={18} height={18} />
+          </button>
           <Link className="os-brand" to="/" aria-label="The OS Identity home">
             <span className="os-brand-mark" aria-hidden="true">
               O
@@ -240,92 +282,67 @@ export default function AccountPage() {
           <button
             type="button"
             className="os-account-topbar-title"
-            onClick={() => navigateSection("home")}
+            onClick={() => navigateSection("personal")}
           >
             Account
           </button>
         </div>
 
+        <AccountSearchBar
+          connectedApps={connectedApps}
+          onNavigate={navigateSection}
+          onLogout={logout}
+        />
+
         <div className="os-account-topbar-right" ref={headerMenusRef}>
+          <div className="os-account-interact-wrap">
+            <span className="os-account-interact-label">Interact</span>
+            <div
+              className="os-account-interact-pill"
+              role="group"
+              aria-label="Interact sections"
+            >
+              {INTERACT_NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`os-account-interact-btn${
+                      isActive ? " is-active" : ""
+                    }`}
+                    aria-label={item.label}
+                    aria-current={isActive ? "page" : undefined}
+                    title={item.label}
+                    onClick={() => navigateSection(item.id)}
+                  >
+                    <SectionIcon section={item.id} width={16} height={16} />
+                    {isActive && (
+                      <span className="os-account-interact-active-label">
+                        {item.label}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="os-account-menu-anchor">
             <button
               type="button"
-              className="os-account-icon-btn"
-              aria-label="Connected apps launcher"
-              aria-expanded={openMenu === "apps"}
+              className={`os-account-icon-btn os-account-apps-toggle${
+                activeSection === "chats" ? " is-active" : ""
+              }`}
+              aria-label="Messages and chats"
+              aria-current={activeSection === "chats" ? "page" : undefined}
+              title="Messages & chats"
               onClick={() =>
-                setOpenMenu((prev) => (prev === "apps" ? null : "apps"))
+                navigateSection(activeSection === "chats" ? "personal" : "chats")
               }
             >
               <AppsGridIcon width={18} height={18} />
             </button>
-
-            {openMenu === "apps" && (
-              <div className="os-account-popover os-account-popover--apps">
-                <div className="os-account-popover-head">
-                  <span className="os-eyebrow">ECOSYSTEM APPS</span>
-                  <button
-                    type="button"
-                    className="os-link os-account-inline-btn"
-                    onClick={() => navigateSection("apps")}
-                  >
-                    Manage all
-                  </button>
-                </div>
-
-                {appsLoading ? (
-                  <p className="os-field-hint">Loading apps...</p>
-                ) : appsError ? (
-                  <p className="os-field-hint">
-                    No connected apps available right now.{" "}
-                    <button
-                      type="button"
-                      className="os-link os-account-inline-btn"
-                      onClick={() => setAppsReloadTick((t) => t + 1)}
-                    >
-                      Refresh
-                    </button>
-                  </p>
-                ) : connectedApps && connectedApps.length > 0 ? (
-                  <div className="os-account-launcher-grid">
-                    {connectedApps.slice(0, 6).map((app) => {
-                      const name = getConnectedAppDisplayName(app.client_name);
-                      const safeUrl = getSafeAppUrl(app.client_uri);
-                      return safeUrl ? (
-                        <a
-                          key={app.client_id}
-                          href={safeUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="os-account-launcher-item"
-                        >
-                          <span className="os-account-launcher-badge">
-                            {name.charAt(0).toUpperCase()}
-                          </span>
-                          <span>{name}</span>
-                        </a>
-                      ) : (
-                        <button
-                          key={app.client_id}
-                          type="button"
-                          className="os-account-launcher-item"
-                          onClick={() => navigateSection("apps")}
-                        >
-                          <span className="os-account-launcher-badge">
-                            {name.charAt(0).toUpperCase()}
-                          </span>
-                          <span>{name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <p className="os-field-hint">
-                    No connected apps authorized yet.
-                  </p>
-                )}
-              </div>
-            )}
           </div>
 
           <div className="os-account-menu-anchor">
@@ -387,61 +404,127 @@ export default function AccountPage() {
         </div>
       </header>
 
-      <div className="os-account-body">
-        <aside className="os-account-sidebar" aria-label="Account sections">
-          <nav className="os-account-nav">
-            {ACCOUNT_NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={isActive ? "page" : undefined}
-                  className={`os-account-nav-item${
-                    isActive ? " is-active" : ""
+      <div
+        className={`os-account-body${
+          sidebarCollapsed ? " is-sidebar-collapsed" : ""
+        }${isWorkspaceView ? " is-full-workspace" : ""}`}
+      >
+        {!isWorkspaceView && (
+          <aside className="os-account-sidebar" aria-label="Account sections">
+          <div className="os-account-sidebar-content">
+            {!sidebarCollapsed && (
+              <button
+                type="button"
+                className="os-account-group-toggle"
+                aria-expanded={personalGroupOpen}
+                aria-controls="os-account-personal-group"
+                onClick={() => setPersonalGroupOpen((prev) => !prev)}
+              >
+                <span>Personal</span>
+                <ChevronDownIcon
+                  width={15}
+                  height={15}
+                  className={`os-account-group-chevron${
+                    personalGroupOpen ? " is-open" : ""
                   }`}
-                  onClick={() => navigateSection(item.id)}
+                />
+              </button>
+            )}
+
+            <div
+              id="os-account-personal-group"
+              className={`os-account-group-collapse${
+                sidebarCollapsed || personalGroupOpen ? " is-open" : ""
+              }`}
+            >
+              <nav className="os-account-nav">
+                {ACCOUNT_NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-current={isActive ? "page" : undefined}
+                        title={sidebarCollapsed ? item.label : undefined}
+                        aria-label={sidebarCollapsed ? item.label : undefined}
+                        className={`os-account-nav-item${
+                          isActive ? " is-active" : ""
+                        }`}
+                        onClick={() => navigateSection(item.id)}
+                      >
+                        {sidebarCollapsed ? (
+                          <span
+                            className={`os-account-nav-icon tone-${item.tone}`}
+                            aria-hidden="true"
+                          >
+                            <SectionIcon section={item.id} width={16} height={16} />
+                          </span>
+                        ) : (
+                          <>
+                            <span className="os-account-nav-label">
+                              {item.label}
+                            </span>
+                            {item.id === "apps" && activeAppsCount > 0 && (
+                              <span className="os-account-nav-count">
+                                {activeAppsCount}
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {!sidebarCollapsed && (
+              <>
+                <button
+                  type="button"
+                  className="os-account-group-toggle"
+                  aria-expanded={workspaceGroupOpen}
+                  aria-controls="os-account-workspace-group"
+                  onClick={() => setWorkspaceGroupOpen((prev) => !prev)}
                 >
-                  <span
-                    className={`os-account-nav-icon tone-${item.tone}`}
-                    aria-hidden="true"
-                  >
-                    <SectionIcon section={item.id} width={16} height={16} />
-                  </span>
-                  <span className="os-account-nav-label">{item.label}</span>
-                  {item.id === "apps" && activeAppsCount > 0 && (
-                    <span className="os-account-nav-count">
-                      {activeAppsCount}
-                    </span>
-                  )}
+                  <span>Workspace</span>
+                  <ChevronDownIcon
+                    width={15}
+                    height={15}
+                    className={`os-account-group-chevron${
+                      workspaceGroupOpen ? " is-open" : ""
+                    }`}
+                  />
                 </button>
-              );
-            })}
-          </nav>
 
-          <footer className="os-account-sidebar-footer">
-            <Link to="/consent?mode=manage">Privacy</Link>
-            <span>&middot;</span>
-            <Link to="/">The OS</Link>
-            <span>&middot;</span>
-            <Link to="/account-chooser?switch_account=1">Accounts</Link>
-          </footer>
-        </aside>
+                <div
+                  id="os-account-workspace-group"
+                  className={`os-account-group-collapse${
+                    workspaceGroupOpen ? " is-open" : ""
+                  }`}
+                >
+                  <div className="os-account-nav" />
+                </div>
+              </>
+            )}
+          </div>
 
-        <main className="os-account-main">
-          {activeSection === "home" && (
-            <AccountHomeSection
-              displayName={displayName}
-              email={email}
-              initial={initial}
-              avatarUrl={avatarUrl}
-              verified={Boolean(user.email_confirmed_at)}
-              assuranceBadge={assuranceBadge}
-              connectedApps={connectedApps}
-              onNavigate={navigateSection}
-            />
+          {!sidebarCollapsed && (
+            <footer className="os-account-sidebar-footer">
+              <Link to="/consent?mode=manage">Privacy</Link>
+              <span>&middot;</span>
+              <Link to="/">The OS</Link>
+              <span>&middot;</span>
+              <Link to="/account-chooser?switch_account=1">Accounts</Link>
+            </footer>
           )}
+        </aside>
+        )}
 
+        <main
+          className={`os-account-main${
+            isWorkspaceView ? " os-account-main--workspace" : ""
+          }`}
+        >
           {activeSection === "personal" && (
             <PersonalInfoSection
               user={user}
@@ -484,6 +567,17 @@ export default function AccountPage() {
 
           {activeSection === "privacy" && (
             <PrivacyDataSection user={user} timeMode={timeMode} />
+          )}
+
+          {activeSection === "contacts" && <ContactsSection />}
+          {activeSection === "inbox" && <InboxSection />}
+          {activeSection === "calendar" && <CalendarSection />}
+          {activeSection === "chats" && (
+            <ChatsSection
+              userName={displayName}
+              userInitial={initial}
+              onOpenSettings={() => navigateSection("personal")}
+            />
           )}
         </main>
       </div>

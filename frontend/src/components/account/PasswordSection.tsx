@@ -86,125 +86,104 @@ export function PasswordSection({ email }: PasswordSectionProps) {
   return (
     <div className="os-account-section-stack">
       <div className="os-account-section-head">
-        <div>
-          <p className="os-eyebrow">PASSWORD</p>
-          <h1 className="os-account-section-title">Password management</h1>
-          <p className="os-account-section-subtitle">
-            Choose a strong password for your central identity or send yourself
-            a verification reset link.
-          </p>
-        </div>
+        <h1 className="os-account-section-title">Password</h1>
       </div>
 
-      <div className="os-account-cards-grid">
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <h2 className="os-account-panel-title">Change password</h2>
-            <p className="os-card-description">
-              Use at least 12 characters that you don&apos;t reuse elsewhere.
-            </p>
-          </div>
+      <form className="os-settings-card" onSubmit={handleChangePassword}>
+        <div className="os-settings-row os-settings-row--field">
+          <Input
+            id="account-new-password"
+            label="New password"
+            type="password"
+            allowPasswordToggle
+            autoComplete="new-password"
+            minLength={12}
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            placeholder="Enter new password"
+            hint="Minimum 12 characters that you do not reuse elsewhere."
+            disabled={updating}
+            required
+          />
+        </div>
 
-          <form className="os-form" onSubmit={handleChangePassword}>
-            <Input
-              id="account-new-password"
-              label="New password"
-              type="password"
-              allowPasswordToggle
-              autoComplete="new-password"
-              minLength={12}
-              value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)}
-              placeholder="Enter new password"
-              hint="Minimum 12 characters."
-              disabled={updating}
-              required
-            />
+        <div className="os-settings-row os-settings-row--field">
+          <Input
+            id="account-confirm-password"
+            label="Confirm new password"
+            type="password"
+            allowPasswordToggle
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            placeholder="Re-enter new password"
+            disabled={updating}
+            required
+          />
+        </div>
 
-            <Input
-              id="account-confirm-password"
-              label="Confirm new password"
-              type="password"
-              allowPasswordToggle
-              autoComplete="new-password"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              placeholder="Re-enter new password"
-              disabled={updating}
-              required
-            />
-
+        <div className="os-settings-footer os-settings-footer--between">
+          <div className="os-settings-status">
             {updateError && (
               <p className="os-alert os-alert--error" role="alert">
                 {updateError}
               </p>
             )}
-
             {updateSuccess && (
               <p className="os-alert os-alert--info" role="status">
                 {updateSuccess}
               </p>
             )}
-
-            <div className="os-account-panel-actions">
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                disabled={updating}
-              >
-                {updating ? "Updating..." : "Update password"}
-              </Button>
-            </div>
-          </form>
-        </article>
-
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <h2 className="os-account-panel-title">Reset via email</h2>
-            <p className="os-card-description">
-              Prefer an email confirmation flow? Send a secure reset link to{" "}
-              <strong>{email || "your registered address"}</strong>.
-            </p>
           </div>
 
-          {resetError && (
-            <p
-              className="os-alert os-alert--error"
-              role="alert"
-              style={{ marginTop: "14px" }}
-            >
-              {resetError}
-            </p>
-          )}
+          <Button type="submit" variant="primary" size="md" disabled={updating}>
+            {updating ? "Updating..." : "Update password"}
+          </Button>
+        </div>
+      </form>
 
-          {resetSent && (
-            <p
-              className="os-alert os-alert--info"
-              role="status"
-              style={{ marginTop: "14px" }}
-            >
-              A password reset link was sent to {email}. Open it to choose a new
-              password.
+      <section className="os-settings-card" aria-label="Reset via email">
+        <div className="os-settings-row os-settings-row--split os-settings-row--wrap">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Reset via email</p>
+            <p className="os-settings-row-desc">
+              Send a verification reset link to{" "}
+              <strong>{email || "your registered address"}</strong>
             </p>
-          )}
-
-          <div className="os-account-panel-actions" style={{ marginTop: "18px" }}>
+          </div>
+          <div className="os-settings-row-control">
             <Button
+              type="button"
               variant="secondary"
               size="md"
               onClick={() => void handleSendResetEmail()}
               disabled={sendingReset || !email}
             >
               {sendingReset
-                ? "Sending reset link..."
+                ? "Sending..."
                 : resetSent
-                  ? "Send another reset link"
-                  : "Send reset link via email"}
+                  ? "Send another link"
+                  : "Send reset link"}
             </Button>
           </div>
-        </article>
-      </div>
+        </div>
+
+        {(resetError || resetSent) && (
+          <div className="os-settings-row">
+            {resetError && (
+              <p className="os-alert os-alert--error" role="alert">
+                {resetError}
+              </p>
+            )}
+            {resetSent && (
+              <p className="os-alert os-alert--info" role="status">
+                A password reset link was sent to {email}. Open it to choose a
+                new password.
+              </p>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

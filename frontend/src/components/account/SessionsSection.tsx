@@ -85,45 +85,53 @@ export function SessionsSection({
   return (
     <div className="os-account-section-stack">
       <div className="os-account-section-head">
-        <div>
-          <p className="os-eyebrow">SESSIONS &amp; DEVICES</p>
-          <h1 className="os-account-section-title">Your active sessions</h1>
-          <p className="os-account-section-subtitle">
-            Inspect your current browser session, sign out across all devices,
-            and manage profiles remembered on this browser.
-          </p>
-        </div>
+        <h1 className="os-account-section-title">Sessions &amp; devices</h1>
       </div>
 
-      {sessionError && (
-        <p className="os-alert os-alert--error" role="alert">
-          {sessionError}
-        </p>
-      )}
+      <section className="os-settings-card" aria-label="Current session">
+        <div className="os-settings-row os-settings-row--split">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Current browser session</p>
+            <p className="os-settings-row-desc">{describeCurrentBrowser()}</p>
+          </div>
+          <div className="os-settings-row-control">
+            <Badge tone="success">Active</Badge>
+          </div>
+        </div>
 
-      <div className="os-account-cards-grid">
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <div className="os-account-row-between">
-              <h2 className="os-account-panel-title">Current browser session</h2>
-              <Badge tone="success">Active</Badge>
-            </div>
-            <p className="os-card-description">{describeCurrentBrowser()}</p>
+        <div className="os-settings-row os-settings-row--split os-settings-row--wrap">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">Access token expiration</p>
+            <p className="os-settings-row-desc">
+              Session refresh is automatically managed
+            </p>
+          </div>
+          <span className="os-settings-row-value">{sessionExpiry}</span>
+        </div>
+
+        <div className="os-settings-footer os-settings-footer--between">
+          <div className="os-settings-status">
+            {sessionError && (
+              <p className="os-alert os-alert--error" role="alert">
+                {sessionError}
+              </p>
+            )}
           </div>
 
-          <dl className="os-account-dl">
-            <div>
-              <dt>Access token expires</dt>
-              <dd>{sessionExpiry}</dd>
-            </div>
-            <div>
-              <dt>Session refresh</dt>
-              <dd>Automatically managed</dd>
-            </div>
-          </dl>
-
-          <div className="os-account-panel-actions" style={{ marginTop: "18px" }}>
+          <div className="os-account-panel-actions">
             <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              onClick={() => void handleGlobalSignOut()}
+              disabled={loggingOutAll || loggingOutCurrent}
+            >
+              {loggingOutAll
+                ? "Signing out..."
+                : "Sign out of all devices"}
+            </Button>
+            <Button
+              type="button"
               variant="primary"
               size="md"
               onClick={() => void handleCurrentSignOut()}
@@ -133,81 +141,83 @@ export function SessionsSection({
                 ? "Signing out..."
                 : "Sign out of current session"}
             </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="os-settings-card" aria-label="Remembered profiles">
+        <div className="os-settings-row os-settings-row--split os-settings-row--wrap">
+          <div className="os-settings-row-copy">
+            <p className="os-settings-row-title">
+              Remembered profiles on this device
+            </p>
+            <p className="os-settings-row-desc">
+              Accounts saved in this browser&apos;s quick account chooser
+            </p>
+          </div>
+          <div className="os-settings-row-control">
             <Button
-              variant="outline"
-              size="md"
-              onClick={() => void handleGlobalSignOut()}
-              disabled={loggingOutAll || loggingOutCurrent}
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => navigate("/account-chooser?switch_account=1")}
             >
-              {loggingOutAll
-                ? "Signing out everywhere..."
-                : "Sign out of all devices"}
+              Switch / Add
             </Button>
           </div>
-        </article>
+        </div>
 
-        <article className="os-card os-account-panel">
-          <div className="os-card-header">
-            <div className="os-account-row-between">
-              <h2 className="os-account-panel-title">
-                Remembered profiles on this device
-              </h2>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => navigate("/account-chooser?switch_account=1")}
-              >
-                Switch / Add
-              </Button>
-            </div>
-            <p className="os-card-description">
-              Accounts saved in this browser&apos;s quick account chooser.
-            </p>
-          </div>
-
-          {accounts.length === 0 ? (
-            <p className="os-field-hint" style={{ marginTop: "16px" }}>
+        {accounts.length === 0 ? (
+          <div className="os-settings-row">
+            <p className="os-settings-row-desc">
               No profiles are saved on this browser yet.
             </p>
-          ) : (
-            <ul className="os-account-list" style={{ maxHeight: "none" }}>
-              {accounts.map((account) => {
-                const isCurrent = account.userId === user.id;
+          </div>
+        ) : (
+          accounts.map((account) => {
+            const isCurrent = account.userId === user.id;
 
-                return (
-                  <li className="os-account-item" key={account.userId}>
-                    <div className="os-account-btn" style={{ cursor: "default" }}>
-                      <span className="os-account-avatar" aria-hidden="true">
-                        {account.avatarUrl ? (
-                          <img src={account.avatarUrl} alt="" />
-                        ) : (
-                          account.displayName.charAt(0).toUpperCase()
-                        )}
-                      </span>
-                      <span className="os-account-copy">
-                        <strong>{account.displayName}</strong>
-                        <span>{account.email}</span>
-                      </span>
-                      <Badge tone={isCurrent ? "primary" : "neutral"}>
-                        {isCurrent ? "Current" : "Saved"}
-                      </Badge>
-                    </div>
-                    {!isCurrent && (
-                      <button
-                        type="button"
-                        className="os-account-forget"
-                        onClick={() => handleRemoveRemembered(account.userId)}
-                      >
-                        Remove
-                      </button>
+            return (
+              <div
+                key={account.userId}
+                className="os-settings-row os-settings-row--split os-settings-row--wrap"
+              >
+                <div className="os-account-photo-lead">
+                  <span className="os-account-avatar" aria-hidden="true">
+                    {account.avatarUrl ? (
+                      <img src={account.avatarUrl} alt="" />
+                    ) : (
+                      account.displayName.charAt(0).toUpperCase()
                     )}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </article>
-      </div>
+                  </span>
+                  <div className="os-settings-row-copy">
+                    <p className="os-settings-row-title">
+                      {account.displayName}
+                    </p>
+                    <p className="os-settings-row-desc">{account.email}</p>
+                  </div>
+                </div>
+
+                <div className="os-settings-row-control">
+                  <Badge tone={isCurrent ? "primary" : "neutral"}>
+                    {isCurrent ? "Current" : "Saved"}
+                  </Badge>
+                  {!isCurrent && (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => handleRemoveRemembered(account.userId)}
+                    >
+                      Remove
+                    </Button>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </section>
     </div>
   );
 }
